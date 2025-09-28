@@ -1,0 +1,663 @@
+<html>
+<head>
+<title>calendar.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #bcbec4;}
+.s2 { color: #d5b778;}
+.s3 { color: #6aab73;}
+.s4 { color: #bcbec4;}
+.s5 { color: #d5b778;}
+.s6 { color: #bababa;}
+.s7 { color: #6aab73;}
+.s8 { color: #56a8f5;}
+.s9 { color: #2aacb8;}
+.s10 { color: #7a7e85;}
+.s11 { color: #cf8e6d;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+calendar.html</font>
+</center></td></tr></table>
+<pre><span class="s0">{% </span><span class="s2">extends </span><span class="s3">'base.html' </span><span class="s0">%}</span>
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">title %}</span><span class="s4">📅 Task Calendar</span><span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">css %}</span>
+<span class="s5">&lt;style&gt;</span>
+  <span class="s5">body </span><span class="s4">{</span>
+    <span class="s6">font-family</span><span class="s4">: </span><span class="s7">'Segoe UI'</span><span class="s4">, </span><span class="s7">sans-serif</span><span class="s4">;</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#f4f6f8</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s5">h1 </span><span class="s4">{</span>
+    <span class="s6">text-align</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">32</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s10">/* 🌐 NAVBAR */</span>
+  <span class="s4">.</span><span class="s5">navbar </span><span class="s4">{</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">85</span><span class="s4">%;</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+    <span class="s6">justify-content</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">align-items</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#ffffff</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px </span><span class="s9">40</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">25</span><span class="s7">px auto</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">14</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 6</span><span class="s7">px </span><span class="s9">20</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.1</span><span class="s4">);</span>
+    <span class="s6">font-family</span><span class="s4">: </span><span class="s7">&quot;Segoe UI&quot;</span><span class="s4">, </span><span class="s7">sans-serif</span><span class="s4">;</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">relative</span><span class="s4">;</span>
+    <span class="s6">z-index</span><span class="s4">: </span><span class="s9">1000</span><span class="s4">;</span>
+    <span class="s6">animation</span><span class="s4">: </span><span class="s5">fadeInNav </span><span class="s9">0.6</span><span class="s7">s ease-in-out both</span><span class="s4">;</span>
+    <span class="s6">gap</span><span class="s4">: </span><span class="s9">60</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-brand </span><span class="s4">{</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">26</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">font-weight</span><span class="s4">: </span><span class="s9">700</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">text-shadow</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px </span><span class="s9">1</span><span class="s7">px </span><span class="s9">2</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.05</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-links a </span><span class="s4">{</span>
+    <span class="s6">margin-left</span><span class="s4">: </span><span class="s9">28</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s8">#003d99</span><span class="s4">;</span>
+    <span class="s6">text-decoration</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">transition</span><span class="s4">: </span><span class="s9">0.3</span><span class="s7">s ease all</span><span class="s4">;</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">relative</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-links a</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 0 8</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-links a</span><span class="s4">::</span><span class="s5">after </span><span class="s4">{</span>
+    <span class="s6">content</span><span class="s4">: </span><span class="s7">&quot;&quot;</span><span class="s4">;</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">block</span><span class="s4">;</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">0</span><span class="s4">%;</span>
+    <span class="s6">height</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+    <span class="s6">transition</span><span class="s4">: </span><span class="s7">width </span><span class="s9">0.3</span><span class="s7">s</span><span class="s4">;</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">absolute</span><span class="s4">;</span>
+    <span class="s6">bottom</span><span class="s4">: </span><span class="s9">4</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">left</span><span class="s4">: </span><span class="s9">50</span><span class="s4">%;</span>
+    <span class="s6">transform</span><span class="s4">: </span><span class="s5">translateX</span><span class="s4">(-</span><span class="s9">50</span><span class="s4">%);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-links a</span><span class="s4">:</span><span class="s5">hover</span><span class="s4">::</span><span class="s5">after </span><span class="s4">{</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">60</span><span class="s4">%;</span>
+  <span class="s4">}</span>
+
+  <span class="s11">@keyframes </span><span class="s5">fadeInNav </span><span class="s4">{</span>
+    <span class="s5">from </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(-</span><span class="s9">15</span><span class="s7">px</span><span class="s4">); }</span>
+    <span class="s5">to </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">0</span><span class="s4">); }</span>
+  <span class="s4">}</span>
+
+  <span class="s10">/* 📅 CALENDAR */</span>
+  <span class="s4">.</span><span class="s5">calendar-container </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#e3f2fd</span><span class="s4">, </span><span class="s8">#f9f9ff</span><span class="s4">);</span>
+    <span class="s6">animation</span><span class="s4">: </span><span class="s5">gradientShift </span><span class="s9">10</span><span class="s7">s ease infinite</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+       <span class="s6">max-height</span><span class="s4">: </span><span class="s9">30</span><span class="s7">vh</span><span class="s4">;</span>
+    <span class="s6">max-width</span><span class="s4">: </span><span class="s9">1000</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s7">auto</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s11">@keyframes </span><span class="s5">gradientShift </span><span class="s4">{</span>
+    <span class="s5">0% </span><span class="s4">{ </span><span class="s6">background-position</span><span class="s4">: </span><span class="s9">0</span><span class="s4">% </span><span class="s9">50</span><span class="s4">%; }</span>
+    <span class="s5">50% </span><span class="s4">{ </span><span class="s6">background-position</span><span class="s4">: </span><span class="s9">100</span><span class="s4">% </span><span class="s9">50</span><span class="s4">%; }</span>
+    <span class="s5">100% </span><span class="s4">{ </span><span class="s6">background-position</span><span class="s4">: </span><span class="s9">0</span><span class="s4">% </span><span class="s9">50</span><span class="s4">%; }</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">calendar-header </span><span class="s4">{</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">24</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+    <span class="s6">justify-content</span><span class="s4">: </span><span class="s7">space-between</span><span class="s4">;</span>
+    <span class="s6">align-items</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">flex-wrap</span><span class="s4">: </span><span class="s7">wrap</span><span class="s4">;</span>
+    <span class="s6">gap</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">calendar-controls </span><span class="s4">{</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+    <span class="s6">gap</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">align-items</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">calendar </span><span class="s4">{</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">grid</span><span class="s4">;</span>
+    <span class="s6">grid-template-columns</span><span class="s4">: </span><span class="s5">repeat</span><span class="s4">(</span><span class="s9">7</span><span class="s4">, </span><span class="s9">1</span><span class="s7">fr</span><span class="s4">);</span>
+    <span class="s6">gap</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">145</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#e3eafc</span><span class="s4">, </span><span class="s8">#f8faff</span><span class="s4">);</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s7">inset </span><span class="s9">0 0 20</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">82</span><span class="s4">, </span><span class="s9">204</span><span class="s4">, </span><span class="s9">0.05</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+
+
+  <span class="s4">.</span><span class="s5">color-legend-box </span><span class="s4">{</span>
+  <span class="s6">position</span><span class="s4">: </span><span class="s7">absolute</span><span class="s4">;</span>
+  <span class="s6">top</span><span class="s4">: </span><span class="s9">130</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">right</span><span class="s4">: </span><span class="s9">30</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">background</span><span class="s4">: </span><span class="s8">#ffffff</span><span class="s4">;</span>
+  <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#0052cc</span><span class="s4">;</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 4</span><span class="s7">px </span><span class="s9">12</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s6">font-size</span><span class="s4">: </span><span class="s9">13</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">max-width</span><span class="s4">: </span><span class="s9">240</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">z-index</span><span class="s4">: </span><span class="s9">100</span><span class="s4">;</span>
+  <span class="s6">animation</span><span class="s4">: </span><span class="s5">fadeInLegend </span><span class="s9">0.5</span><span class="s7">s ease-in-out</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">color-legend-box h4 </span><span class="s4">{</span>
+  <span class="s6">margin</span><span class="s4">: </span><span class="s9">0 0 10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">font-size</span><span class="s4">: </span><span class="s9">14</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">text-align</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">color-legend-box ul </span><span class="s4">{</span>
+  <span class="s6">list-style</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s6">margin</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">color-legend-box li </span><span class="s4">{</span>
+  <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+  <span class="s6">align-items</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+  <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">color-legend-box </span><span class="s4">.</span><span class="s5">dot </span><span class="s4">{</span>
+  <span class="s6">width</span><span class="s4">: </span><span class="s9">14</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">height</span><span class="s4">: </span><span class="s9">14</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">50</span><span class="s4">%;</span>
+  <span class="s6">margin-right</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">border</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s8">#555</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">red-dot </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#ff3b3b</span><span class="s4">; }</span>
+<span class="s4">.</span><span class="s5">orange-dot </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#ffa726</span><span class="s4">; }</span>
+<span class="s4">.</span><span class="s5">blue-dot </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#42a5f5</span><span class="s4">; }</span>
+<span class="s4">.</span><span class="s5">green-dot </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#28a745</span><span class="s4">; }</span>
+
+<span class="s11">@keyframes </span><span class="s5">fadeInLegend </span><span class="s4">{</span>
+  <span class="s5">from </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(-</span><span class="s9">5</span><span class="s7">px</span><span class="s4">); }</span>
+  <span class="s5">to   </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">0</span><span class="s4">); }</span>
+<span class="s4">}</span>
+<span class="s11">@media </span><span class="s4">(</span><span class="s6">max-width</span><span class="s4">: </span><span class="s9">768</span><span class="s7">px</span><span class="s4">) {</span>
+  <span class="s4">.</span><span class="s5">color-legend-box </span><span class="s4">{</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">static</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px auto</span><span class="s4">;</span>
+    <span class="s6">max-width</span><span class="s4">: </span><span class="s9">90</span><span class="s4">%;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+
+
+  <span class="s4">.</span><span class="s5">day </span><span class="s4">{</span>
+  <span class="s6">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.25</span><span class="s4">);</span>
+  <span class="s6">backdrop-filter</span><span class="s4">: </span><span class="s5">blur</span><span class="s4">(</span><span class="s9">12</span><span class="s7">px</span><span class="s4">);</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">min-height</span><span class="s4">: </span><span class="s9">90</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 8</span><span class="s7">px </span><span class="s9">24</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">82</span><span class="s4">, </span><span class="s9">204</span><span class="s4">, </span><span class="s9">0.15</span><span class="s4">);</span>
+  <span class="s6">transition</span><span class="s4">: </span><span class="s5">transform </span><span class="s9">0.3</span><span class="s7">s ease</span><span class="s4">, </span><span class="s5">box-shadow </span><span class="s9">0.3</span><span class="s7">s ease</span><span class="s4">, </span><span class="s7">background </span><span class="s9">0.3</span><span class="s7">s ease</span><span class="s4">;</span>
+  <span class="s6">position</span><span class="s4">: </span><span class="s7">relative</span><span class="s4">;</span>
+  <span class="s6">overflow</span><span class="s4">: </span><span class="s7">hidden</span><span class="s4">;</span>
+  <span class="s6">border</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.3</span><span class="s4">);</span>
+  <span class="s6">animation</span><span class="s4">: </span><span class="s5">fadeInDay </span><span class="s9">0.6</span><span class="s7">s ease forwards</span><span class="s4">;</span>
+  <span class="s6">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s6">cursor</span><span class="s4">: </span><span class="s7">pointer</span><span class="s4">;</span>
+  <span class="s6">z-index</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+  <span class="s11">@keyframes </span><span class="s5">fadeInDay </span><span class="s4">{</span>
+    <span class="s5">from </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">0.95</span><span class="s4">); }</span>
+    <span class="s5">to </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1</span><span class="s4">); }</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">day</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+  <span class="s6">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1.08</span><span class="s4">);</span>
+  <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 14</span><span class="s7">px </span><span class="s9">36</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">82</span><span class="s4">, </span><span class="s9">204</span><span class="s4">, </span><span class="s9">0.35</span><span class="s4">);</span>
+  <span class="s6">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s6">z-index</span><span class="s4">: </span><span class="s9">10</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">day</span><span class="s4">:</span><span class="s5">hover</span><span class="s4">::</span><span class="s5">after </span><span class="s4">{</span>
+  <span class="s6">content</span><span class="s4">: </span><span class="s7">&quot;Click to view tasks&quot;</span><span class="s4">;</span>
+  <span class="s6">position</span><span class="s4">: </span><span class="s7">absolute</span><span class="s4">;</span>
+  <span class="s6">bottom</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">left</span><span class="s4">: </span><span class="s9">50</span><span class="s4">%;</span>
+  <span class="s6">transform</span><span class="s4">: </span><span class="s5">translateX</span><span class="s4">(-</span><span class="s9">50</span><span class="s4">%);</span>
+  <span class="s6">background</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+  <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">4</span><span class="s7">px </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">font-size</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">opacity</span><span class="s4">: </span><span class="s9">0.9</span><span class="s4">;</span>
+  <span class="s6">white-space</span><span class="s4">: </span><span class="s7">nowrap</span><span class="s4">;</span>
+  <span class="s6">pointer-events</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">task </span><span class="s4">{</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">background</span><span class="s4">: </span><span class="s8">#f9f9f9</span><span class="s4">;</span>
+  <span class="s6">border-left</span><span class="s4">: </span><span class="s9">5</span><span class="s7">px solid </span><span class="s8">#0052cc</span><span class="s4">;</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 2</span><span class="s7">px </span><span class="s9">8</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s6">font-size</span><span class="s4">: </span><span class="s9">15</span><span class="s7">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+
+<span class="s5">#taskList </span><span class="s4">{</span>
+  <span class="s6">max-height</span><span class="s4">: </span><span class="s9">300</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">overflow-y</span><span class="s4">: </span><span class="s7">auto</span><span class="s4">;</span>
+  <span class="s6">margin-top</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">padding-right</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">; </span><span class="s10">/* to avoid content cut off near scrollbar */</span>
+<span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">badge </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#ff3b3b</span><span class="s4">, </span><span class="s8">#ff6b6b</span><span class="s4">);</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">font-weight</span><span class="s4">: </span><span class="s7">bold</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">50</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">absolute</span><span class="s4">;</span>
+    <span class="s6">top</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">right</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 2</span><span class="s7">px </span><span class="s9">8</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">59</span><span class="s4">, </span><span class="s9">59</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">date </span><span class="s4">{</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">18</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">font-weight</span><span class="s4">: </span><span class="s9">700</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">text-shadow</span><span class="s4">: </span><span class="s9">0 1</span><span class="s7">px </span><span class="s9">2</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-btn </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">cursor</span><span class="s4">: </span><span class="s7">pointer</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">nav-btn</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#003d99</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s5">select </span><span class="s4">{</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s8">#ccc</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s10">/* 🎨 Status-based colors */</span>
+  <span class="s4">.</span><span class="s5">day</span><span class="s4">.</span><span class="s5">red </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#ffe5e5</span><span class="s4">, </span><span class="s8">#ffd6d6</span><span class="s4">);</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#ff3b3b</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 0 12</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">59</span><span class="s4">, </span><span class="s9">59</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">day</span><span class="s4">.</span><span class="s5">orange </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#fff3e0</span><span class="s4">, </span><span class="s8">#ffe0b2</span><span class="s4">);</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#ffa726</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 0 12</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">152</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">day</span><span class="s4">.</span><span class="s5">blue </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#e3f2fd</span><span class="s4">, </span><span class="s8">#bbdefb</span><span class="s4">);</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#42a5f5</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 0 12</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">33</span><span class="s4">, </span><span class="s9">150</span><span class="s4">, </span><span class="s9">243</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">day</span><span class="s4">.</span><span class="s5">green </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s7">deg</span><span class="s4">, </span><span class="s8">#e0ffe0</span><span class="s4">, </span><span class="s8">#d0f5d0</span><span class="s4">);</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#28a745</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 0 12</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">40</span><span class="s4">, </span><span class="s9">167</span><span class="s4">, </span><span class="s9">69</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s10">/* 🪟 Modal */</span>
+  <span class="s5">#modal </span><span class="s4">{</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">fixed</span><span class="s4">;</span>
+    <span class="s6">top</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s6">left</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s6">height</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.5</span><span class="s4">);</span>
+    <span class="s6">justify-content</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">align-items</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">z-index</span><span class="s4">: </span><span class="s9">1000</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">modal-content </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#fff</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">350</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">relative</span><span class="s4">;</span>
+    <span class="s6">text-align</span><span class="s4">: </span><span class="s7">left</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">modal-content h3 </span><span class="s4">{</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">text-shadow</span><span class="s4">: </span><span class="s9">0 0 8</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">82</span><span class="s4">, </span><span class="s9">204</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">close-btn </span><span class="s4">{</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">absolute</span><span class="s4">;</span>
+    <span class="s6">right</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">top</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">18</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">cursor</span><span class="s4">: </span><span class="s7">pointer</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">task </span><span class="s4">{</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s8">#ccc</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#fafafa</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">task</span><span class="s4">.</span><span class="s5">new </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#e0f7ff</span><span class="s4">; }</span>
+  <span class="s4">.</span><span class="s5">task</span><span class="s4">.</span><span class="s5">in-progress </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#fff8e1</span><span class="s4">; }</span>
+  <span class="s4">.</span><span class="s5">task</span><span class="s4">.</span><span class="s5">completed </span><span class="s4">{ </span><span class="s6">background</span><span class="s4">: </span><span class="s8">#e7ffe7</span><span class="s4">; }</span>
+
+  <span class="s11">@media </span><span class="s4">(</span><span class="s6">max-width</span><span class="s4">: </span><span class="s9">768</span><span class="s7">px</span><span class="s4">) {</span>
+    <span class="s4">.</span><span class="s5">calendar </span><span class="s4">{</span>
+      <span class="s6">grid-template-columns</span><span class="s4">: </span><span class="s5">repeat</span><span class="s4">(</span><span class="s9">2</span><span class="s4">, </span><span class="s9">1</span><span class="s7">fr</span><span class="s4">);</span>
+      <span class="s6">gap</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">calendar-controls </span><span class="s4">{</span>
+      <span class="s6">flex-direction</span><span class="s4">: </span><span class="s7">column</span><span class="s4">;</span>
+      <span class="s6">align-items</span><span class="s4">: </span><span class="s7">stretch</span><span class="s4">;</span>
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">modal-content </span><span class="s4">{</span>
+      <span class="s6">width</span><span class="s4">: </span><span class="s9">90</span><span class="s4">%;</span>
+    <span class="s4">}</span>
+  <span class="s4">}</span>
+
+
+  <span class="s4">.</span><span class="s5">fixed-legend-box </span><span class="s4">{</span>
+  <span class="s6">position</span><span class="s4">: </span><span class="s7">absolute</span><span class="s4">;</span>
+  <span class="s6">bottom</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">right</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">width</span><span class="s4">: </span><span class="s9">210</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">background</span><span class="s4">: </span><span class="s8">#ffffff</span><span class="s4">;</span>
+  <span class="s6">border</span><span class="s4">: </span><span class="s9">2</span><span class="s7">px solid </span><span class="s8">#0052cc</span><span class="s4">;</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px </span><span class="s9">14</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 4</span><span class="s7">px </span><span class="s9">16</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.12</span><span class="s4">);</span>
+  <span class="s6">z-index</span><span class="s4">: </span><span class="s9">10</span><span class="s4">;</span>
+  <span class="s6">font-family</span><span class="s4">: </span><span class="s7">'Segoe UI'</span><span class="s4">, </span><span class="s7">sans-serif</span><span class="s4">;</span>
+  <span class="s6">font-size</span><span class="s4">: </span><span class="s9">12.5</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">animation</span><span class="s4">: </span><span class="s5">fadeInLegend </span><span class="s9">0.3</span><span class="s7">s ease-in-out</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">fixed-legend-box h4 </span><span class="s4">{</span>
+  <span class="s6">text-align</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+  <span class="s6">color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+  <span class="s6">font-size</span><span class="s4">: </span><span class="s9">13.5</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">margin</span><span class="s4">: </span><span class="s9">0 0 10</span><span class="s7">px </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s6">padding-bottom</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">border-bottom</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s8">#ccc</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">fixed-legend-box ul </span><span class="s4">{</span>
+  <span class="s6">list-style-type</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+  <span class="s6">margin</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s6">padding</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">fixed-legend-box li </span><span class="s4">{</span>
+  <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+  <span class="s6">align-items</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+  <span class="s6">gap</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">6</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">line-height</span><span class="s4">: </span><span class="s9">1.2</span><span class="s4">;</span>
+  <span class="s6">color</span><span class="s4">: </span><span class="s8">#333</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">fixed-legend-box </span><span class="s4">.</span><span class="s5">dot </span><span class="s4">{</span>
+  <span class="s6">width</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">height</span><span class="s4">: </span><span class="s9">12</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">50</span><span class="s4">%;</span>
+  <span class="s6">border</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s8">#222</span><span class="s4">;</span>
+  <span class="s6">flex-shrink</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">red-dot </span><span class="s4">{ </span><span class="s6">background-color</span><span class="s4">: </span><span class="s8">#ff3b3b</span><span class="s4">; }</span>
+<span class="s4">.</span><span class="s5">blue-dot </span><span class="s4">{ </span><span class="s6">background-color</span><span class="s4">: </span><span class="s8">#42a5f5</span><span class="s4">; }</span>
+<span class="s4">.</span><span class="s5">orange-dot </span><span class="s4">{ </span><span class="s6">background-color</span><span class="s4">: </span><span class="s8">#ffa726</span><span class="s4">; }</span>
+<span class="s4">.</span><span class="s5">green-dot </span><span class="s4">{ </span><span class="s6">background-color</span><span class="s4">: </span><span class="s8">#28a745</span><span class="s4">; }</span>
+
+<span class="s11">@keyframes </span><span class="s5">fadeInLegend </span><span class="s4">{</span>
+  <span class="s5">from </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">10</span><span class="s7">px</span><span class="s4">); }</span>
+  <span class="s5">to   </span><span class="s4">{ </span><span class="s6">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">; </span><span class="s6">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">0</span><span class="s4">); }</span>
+<span class="s4">}</span>
+
+<span class="s10">/* Mobile: Stack nicely below calendar */</span>
+<span class="s11">@media </span><span class="s4">(</span><span class="s6">max-width</span><span class="s4">: </span><span class="s9">768</span><span class="s7">px</span><span class="s4">) {</span>
+  <span class="s4">.</span><span class="s5">fixed-legend-box </span><span class="s4">{</span>
+    <span class="s6">position</span><span class="s4">: </span><span class="s7">static</span><span class="s4">;</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">90</span><span class="s4">%;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px auto</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s9">1</span><span class="s7">px solid </span><span class="s8">#ccc</span><span class="s4">;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s5">&lt;/style&gt;</span>
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">content %}</span>
+<span class="s5">&lt;nav </span><span class="s6">class</span><span class="s7">=&quot;navbar&quot;</span><span class="s5">&gt;</span>
+
+  <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;nav-links&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;a </span><span class="s6">href</span><span class="s7">=&quot;/calendar&quot;</span><span class="s5">&gt;</span><span class="s4">🗓️ Calendar</span><span class="s5">&lt;/a&gt;</span>
+    <span class="s5">&lt;a </span><span class="s6">href</span><span class="s7">=&quot;/task/&quot;</span><span class="s5">&gt;</span><span class="s4">📝 Task Form</span><span class="s5">&lt;/a&gt;</span>
+    <span class="s5">&lt;a </span><span class="s6">href</span><span class="s7">=&quot;/home/&quot;</span><span class="s5">&gt;</span><span class="s4">🏠 Home</span><span class="s5">&lt;/a&gt;</span>
+    <span class="s5">&lt;a </span><span class="s6">href</span><span class="s7">=&quot;/dashboard/&quot;</span><span class="s5">&gt;</span><span class="s4">📊 Dashboard</span><span class="s5">&lt;/a&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+<span class="s5">&lt;/nav&gt;</span>
+
+<span class="s5">&lt;h1&gt;</span><span class="s4">📅 Task Calendar</span><span class="s5">&lt;/h1&gt;</span>
+<span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;calendar-container&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;calendar-header&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;calendar-controls&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;button </span><span class="s6">class</span><span class="s7">=&quot;nav-btn&quot; </span><span class="s6">onclick</span><span class="s7">=&quot;</span><span class="s4">changeMonth(-</span><span class="s9">1</span><span class="s4">)</span><span class="s7">&quot;</span><span class="s5">&gt;</span><span class="s4">◀ Previous</span><span class="s5">&lt;/button&gt;</span>
+      <span class="s5">&lt;select </span><span class="s6">id</span><span class="s7">=&quot;monthSelect&quot; </span><span class="s6">onchange</span><span class="s7">=&quot;</span><span class="s4">selectMonthYear()</span><span class="s7">&quot;</span><span class="s5">&gt;&lt;/select&gt;</span>
+      <span class="s5">&lt;select </span><span class="s6">id</span><span class="s7">=&quot;yearSelect&quot; </span><span class="s6">onchange</span><span class="s7">=&quot;</span><span class="s4">selectMonthYear()</span><span class="s7">&quot;</span><span class="s5">&gt;&lt;/select&gt;</span>
+      <span class="s5">&lt;button </span><span class="s6">class</span><span class="s7">=&quot;nav-btn&quot; </span><span class="s6">onclick</span><span class="s7">=&quot;</span><span class="s4">changeMonth(</span><span class="s9">1</span><span class="s4">)</span><span class="s7">&quot;</span><span class="s5">&gt;</span><span class="s4">Next ▶</span><span class="s5">&lt;/button&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+    <span class="s5">&lt;span </span><span class="s6">id</span><span class="s7">=&quot;calendarHeader&quot;</span><span class="s5">&gt;&lt;/span&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+  <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;calendar&quot; </span><span class="s6">id</span><span class="s7">=&quot;calendar&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+<span class="s5">&lt;/div&gt;</span>
+
+
+<span class="s10">&lt;!-- Modal --&gt;</span>
+<span class="s5">&lt;div </span><span class="s6">id</span><span class="s7">=&quot;modal&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;modal-content&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;span </span><span class="s6">class</span><span class="s7">=&quot;close-btn&quot; </span><span class="s6">onclick</span><span class="s7">=&quot;</span><span class="s4">closeModal()</span><span class="s7">&quot;</span><span class="s5">&gt;</span><span class="s4">✖</span><span class="s5">&lt;/span&gt;</span>
+    <span class="s5">&lt;h3&gt;</span><span class="s4">📋 Tasks on </span><span class="s5">&lt;span </span><span class="s6">id</span><span class="s7">=&quot;modalDate&quot;</span><span class="s5">&gt;&lt;/span&gt;&lt;/h3&gt;</span>
+    <span class="s5">&lt;div </span><span class="s6">id</span><span class="s7">=&quot;taskList&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+<span class="s5">&lt;/div&gt;</span>
+
+<span class="s10">&lt;!-- 📌 Floating Fixed Legend --&gt;</span>
+<span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;fixed-legend-box&quot;</span><span class="s5">&gt;</span>
+
+  <span class="s5">&lt;ul&gt;</span>
+    <span class="s5">&lt;li&gt;&lt;span </span><span class="s6">class</span><span class="s7">=&quot;dot red-dot&quot;</span><span class="s5">&gt;&lt;/span&gt; &lt;strong&gt;</span><span class="s4">Red:</span><span class="s5">&lt;/strong&gt; </span><span class="s4">High priority task not completed</span><span class="s5">&lt;/li&gt;</span>
+    <span class="s5">&lt;li&gt;&lt;span </span><span class="s6">class</span><span class="s7">=&quot;dot blue-dot&quot;</span><span class="s5">&gt;&lt;/span&gt; &lt;strong&gt;</span><span class="s4">Blue:</span><span class="s5">&lt;/strong&gt; </span><span class="s4">Medium priority task(s) pending</span><span class="s5">&lt;/li&gt;</span>
+    <span class="s5">&lt;li&gt;&lt;span </span><span class="s6">class</span><span class="s7">=&quot;dot orange-dot&quot;</span><span class="s5">&gt;&lt;/span&gt; &lt;strong&gt;</span><span class="s4">Orange:</span><span class="s5">&lt;/strong&gt; </span><span class="s4">Only Low priority task(s) pending</span><span class="s5">&lt;/li&gt;</span>
+    <span class="s5">&lt;li&gt;&lt;span </span><span class="s6">class</span><span class="s7">=&quot;dot green-dot&quot;</span><span class="s5">&gt;&lt;/span&gt; &lt;strong&gt;</span><span class="s4">Green:</span><span class="s5">&lt;/strong&gt; </span><span class="s4">All tasks completed</span><span class="s5">&lt;/li&gt;</span>
+  <span class="s5">&lt;/ul&gt;</span>
+<span class="s5">&lt;/div&gt;</span>
+
+
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">scripts %}</span>
+<span class="s5">&lt;script&gt;</span>
+<span class="s11">const </span><span class="s4">calendar = document.getElementById(</span><span class="s7">'calendar'</span><span class="s4">);</span>
+<span class="s11">const </span><span class="s4">header = document.getElementById(</span><span class="s7">'calendarHeader'</span><span class="s4">);</span>
+<span class="s11">const </span><span class="s4">monthSelect = document.getElementById(</span><span class="s7">'monthSelect'</span><span class="s4">);</span>
+<span class="s11">const </span><span class="s4">yearSelect = document.getElementById(</span><span class="s7">'yearSelect'</span><span class="s4">);</span>
+<span class="s11">const </span><span class="s4">monthNames = [</span><span class="s7">'January'</span><span class="s4">,</span><span class="s7">'February'</span><span class="s4">,</span><span class="s7">'March'</span><span class="s4">,</span><span class="s7">'April'</span><span class="s4">,</span><span class="s7">'May'</span><span class="s4">,</span><span class="s7">'June'</span><span class="s4">,</span><span class="s7">'July'</span><span class="s4">,</span><span class="s7">'August'</span><span class="s4">,</span><span class="s7">'September'</span><span class="s4">,</span><span class="s7">'October'</span><span class="s4">,</span><span class="s7">'November'</span><span class="s4">,</span><span class="s7">'December'</span><span class="s4">];</span>
+
+<span class="s11">let </span><span class="s4">today = </span><span class="s11">new </span><span class="s4">Date();</span>
+<span class="s11">let </span><span class="s4">year = today.getFullYear();</span>
+<span class="s11">let </span><span class="s4">month = today.getMonth();</span>
+
+<span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s7">&quot;tasks&quot;</span><span class="s4">)) || [];</span>
+
+<span class="s11">function </span><span class="s4">populateDropdowns() {</span>
+  <span class="s4">monthSelect.innerHTML = </span><span class="s7">''</span><span class="s4">;</span>
+  <span class="s4">yearSelect.innerHTML = </span><span class="s7">''</span><span class="s4">;</span>
+
+  <span class="s11">for </span><span class="s4">(</span><span class="s11">let </span><span class="s4">m = </span><span class="s9">0</span><span class="s4">; m &lt; </span><span class="s9">12</span><span class="s4">; m++) {</span>
+    <span class="s11">const </span><span class="s4">opt = document.createElement(</span><span class="s7">&quot;option&quot;</span><span class="s4">);</span>
+    <span class="s4">opt.value = m;</span>
+    <span class="s4">opt.textContent = monthNames[m];</span>
+    <span class="s4">monthSelect.appendChild(opt);</span>
+  <span class="s4">}</span>
+
+  <span class="s11">for </span><span class="s4">(</span><span class="s11">let </span><span class="s4">y = </span><span class="s9">2020</span><span class="s4">; y &lt;= </span><span class="s9">2035</span><span class="s4">; y++) {</span>
+    <span class="s11">const </span><span class="s4">opt = document.createElement(</span><span class="s7">&quot;option&quot;</span><span class="s4">);</span>
+    <span class="s4">opt.value = y;</span>
+    <span class="s4">opt.textContent = y;</span>
+    <span class="s4">yearSelect.appendChild(opt);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">monthSelect.value = month;</span>
+  <span class="s4">yearSelect.value = year;</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">getColorClass(tasksForDay) {</span>
+  <span class="s11">const </span><span class="s4">incomplete = tasksForDay.filter(t =&gt; t.status.toLowerCase() !== </span><span class="s7">'completed'</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">high = incomplete.filter(t =&gt; t.priority === </span><span class="s7">'High'</span><span class="s4">).length;</span>
+  <span class="s11">const </span><span class="s4">med = incomplete.filter(t =&gt; t.priority === </span><span class="s7">'Medium'</span><span class="s4">).length;</span>
+  <span class="s11">const </span><span class="s4">low = incomplete.filter(t =&gt; t.priority === </span><span class="s7">'Low'</span><span class="s4">).length;</span>
+
+  <span class="s11">if </span><span class="s4">(high &gt; </span><span class="s9">0</span><span class="s4">) </span><span class="s11">return </span><span class="s7">'red'</span><span class="s4">;</span>
+  <span class="s11">if </span><span class="s4">(med &gt; </span><span class="s9">0</span><span class="s4">) </span><span class="s11">return </span><span class="s7">'blue'</span><span class="s4">; </span><span class="s10">// ✅ covers both Medium and Medium+Low</span>
+  <span class="s11">if </span><span class="s4">(low &gt; </span><span class="s9">0</span><span class="s4">) </span><span class="s11">return </span><span class="s7">'orange'</span><span class="s4">;</span>
+  <span class="s11">if </span><span class="s4">(incomplete.length === </span><span class="s9">0 </span><span class="s4">&amp;&amp; tasksForDay.length &gt; </span><span class="s9">0</span><span class="s4">) </span><span class="s11">return </span><span class="s7">'green'</span><span class="s4">;</span>
+  <span class="s11">return </span><span class="s7">''</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+
+<span class="s11">function </span><span class="s4">generateCalendar() {</span>
+  <span class="s4">header.textContent = </span><span class="s7">`</span><span class="s4">${monthNames[month]} ${year}</span><span class="s7">`</span><span class="s4">;</span>
+  <span class="s4">calendar.innerHTML = </span><span class="s7">''</span><span class="s4">;</span>
+  <span class="s11">const </span><span class="s4">firstDay = </span><span class="s11">new </span><span class="s4">Date(year, month, </span><span class="s9">1</span><span class="s4">).getDay();</span>
+  <span class="s11">const </span><span class="s4">totalDays = </span><span class="s11">new </span><span class="s4">Date(year, month + </span><span class="s9">1</span><span class="s4">, </span><span class="s9">0</span><span class="s4">).getDate();</span>
+
+  <span class="s11">for </span><span class="s4">(</span><span class="s11">let </span><span class="s4">i = </span><span class="s9">0</span><span class="s4">; i &lt; firstDay; i++) calendar.innerHTML += </span><span class="s7">'&lt;div&gt;&lt;/div&gt;'</span><span class="s4">;</span>
+
+  <span class="s11">for </span><span class="s4">(</span><span class="s11">let </span><span class="s4">d = </span><span class="s9">1</span><span class="s4">; d &lt;= totalDays; d++) {</span>
+    <span class="s11">const </span><span class="s4">dateStr = </span><span class="s7">`</span><span class="s4">${year}</span><span class="s7">-</span><span class="s4">${String(month + </span><span class="s9">1</span><span class="s4">).padStart(</span><span class="s9">2</span><span class="s4">, </span><span class="s7">'0'</span><span class="s4">)}</span><span class="s7">-</span><span class="s4">${String(d).padStart(</span><span class="s9">2</span><span class="s4">, </span><span class="s7">'0'</span><span class="s4">)}</span><span class="s7">`</span><span class="s4">;</span>
+    <span class="s11">const </span><span class="s4">dayTasks = tasks.filter(t =&gt; t.date === dateStr);</span>
+    <span class="s11">const </span><span class="s4">colorClass = getColorClass(dayTasks);</span>
+
+    <span class="s4">calendar.innerHTML += </span><span class="s7">`</span>
+      <span class="s7">&lt;div class=&quot;day </span><span class="s4">${colorClass}</span><span class="s7">&quot; onclick=&quot;openModal('</span><span class="s4">${dateStr}</span><span class="s7">')&quot;&gt; 
+        &lt;div class=&quot;date&quot;&gt;</span><span class="s4">${d}</span><span class="s7">&lt;/div&gt; 
+        </span><span class="s4">${dayTasks.length ? </span><span class="s7">`&lt;div class=&quot;badge&quot;&gt;</span><span class="s4">${dayTasks.length}</span><span class="s7">&lt;/div&gt;` </span><span class="s4">: </span><span class="s7">''</span><span class="s4">}</span>
+      <span class="s7">&lt;/div&gt;`</span><span class="s4">;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">changeMonth(offset) {</span>
+  <span class="s4">month += offset;</span>
+  <span class="s11">if </span><span class="s4">(month &lt; </span><span class="s9">0</span><span class="s4">) {</span>
+    <span class="s4">month = </span><span class="s9">11</span><span class="s4">;</span>
+    <span class="s4">year--;</span>
+  <span class="s4">} </span><span class="s11">else if </span><span class="s4">(month &gt; </span><span class="s9">11</span><span class="s4">) {</span>
+    <span class="s4">month = </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s4">year++;</span>
+  <span class="s4">}</span>
+  <span class="s4">monthSelect.value = month;</span>
+  <span class="s4">yearSelect.value = year;</span>
+  <span class="s4">generateCalendar();</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">selectMonthYear() {</span>
+  <span class="s4">month = parseInt(monthSelect.value);</span>
+  <span class="s4">year = parseInt(yearSelect.value);</span>
+  <span class="s4">generateCalendar();</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">openModal(dateStr) {</span>
+  <span class="s4">document.getElementById(</span><span class="s7">'modal'</span><span class="s4">).style.display = </span><span class="s7">'flex'</span><span class="s4">;</span>
+  <span class="s4">document.getElementById(</span><span class="s7">'modalDate'</span><span class="s4">).textContent = dateStr;</span>
+  <span class="s11">const </span><span class="s4">list = document.getElementById(</span><span class="s7">'taskList'</span><span class="s4">);</span>
+  <span class="s4">list.innerHTML = </span><span class="s7">''</span><span class="s4">;</span>
+
+  <span class="s11">const </span><span class="s4">dayTasks = tasks.filter(t =&gt; t.date === dateStr);</span>
+  <span class="s11">if </span><span class="s4">(dayTasks.length === </span><span class="s9">0</span><span class="s4">) {</span>
+    <span class="s4">list.innerHTML = </span><span class="s7">'&lt;p&gt;😴 No tasks for this day.&lt;/p&gt;'</span><span class="s4">;</span>
+    <span class="s11">return</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">dayTasks.forEach(task =&gt; {</span>
+    <span class="s11">const </span><span class="s4">div = document.createElement(</span><span class="s7">'div'</span><span class="s4">);</span>
+    <span class="s4">div.className = </span><span class="s7">`task </span><span class="s4">${task.status.toLowerCase().replace(</span><span class="s7">&quot; &quot;</span><span class="s4">, </span><span class="s7">&quot;-&quot;</span><span class="s4">)}</span><span class="s7">`</span><span class="s4">;</span>
+    <span class="s4">div.innerHTML = </span><span class="s7">`</span>
+      <span class="s7">📁 &lt;b&gt;Project:&lt;/b&gt; </span><span class="s4">${ task.projectTitle}</span><span class="s7">&lt;br&gt; 
+      &lt;strong&gt;📝 </span><span class="s4">${task.taskName}</span><span class="s7">&lt;/strong&gt; (</span><span class="s4">${task.status}</span><span class="s7">)&lt;br&gt; 
+      🎫 &lt;b&gt;Ticket:&lt;/b&gt; </span><span class="s4">${task.ticketId}</span><span class="s7">&lt;br&gt; 
+       🆔 &lt;b&gt;Task ID:&lt;/b&gt; </span><span class="s4">${task.taskKey}</span><span class="s7">&lt;br&gt; 
+      🧠 &lt;b&gt;Mission Head:&lt;/b&gt; </span><span class="s4">${task.missionHead}</span><span class="s7">&lt;br&gt; 
+      👤 &lt;b&gt;Assigned to:&lt;/b&gt; </span><span class="s4">${task.employee}</span><span class="s7">&lt;br&gt; 
+      🚦 &lt;b&gt;Priority:&lt;/b&gt; </span><span class="s4">${task.priority}</span><span class="s7">&lt;br&gt; 
+      ⏳ &lt;b&gt;Time:&lt;/b&gt; </span><span class="s4">${task.timeTaken} </span><span class="s7">hrs 
+    `</span><span class="s4">;</span>
+    <span class="s4">list.appendChild(div);</span>
+  <span class="s4">});</span>
+<span class="s4">}</span>
+
+
+<span class="s11">function </span><span class="s4">closeModal() {</span>
+  <span class="s4">document.getElementById(</span><span class="s7">'modal'</span><span class="s4">).style.display = </span><span class="s7">'none'</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">populateDropdowns();</span>
+<span class="s4">generateCalendar();</span>
+<span class="s5">&lt;/script&gt;</span>
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+</pre>
+</body>
+</html>

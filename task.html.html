@@ -1,0 +1,1228 @@
+<html>
+<head>
+<title>task.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #bcbec4;}
+.s2 { color: #d5b778;}
+.s3 { color: #6aab73;}
+.s4 { color: #bcbec4;}
+.s5 { color: #d5b778;}
+.s6 { color: #7a7e85;}
+.s7 { color: #bababa;}
+.s8 { color: #6aab73;}
+.s9 { color: #2aacb8;}
+.s10 { color: #56a8f5;}
+.s11 { color: #cf8e6d;}
+.s12 { color: #42c3d4;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+task.html</font>
+</center></td></tr></table>
+<pre><span class="s0">{% </span><span class="s2">extends </span><span class="s3">'base.html' </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">title %}</span><span class="s4">Sign Up</span><span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">css %}</span>
+
+<span class="s5">&lt;style&gt;</span>
+
+    <span class="s6">/* Welcome Animation */</span>
+
+<span class="s4">.</span><span class="s5">welcome-screen </span><span class="s4">{</span>
+
+    <span class="s7">position</span><span class="s4">: </span><span class="s8">fixed</span><span class="s4">;</span>
+
+    <span class="s7">top</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+
+    <span class="s7">left</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+
+    <span class="s7">width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span>
+
+    <span class="s7">height</span><span class="s4">: </span><span class="s9">100</span><span class="s8">vh</span><span class="s4">;</span>
+
+    <span class="s7">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s8">deg</span><span class="s4">, </span><span class="s10">#00509E</span><span class="s4">, </span><span class="s10">#002855</span><span class="s4">);</span>
+
+    <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+
+    <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+
+    <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+
+    <span class="s7">align-items</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+
+    <span class="s7">font-size</span><span class="s4">: </span><span class="s9">3</span><span class="s8">rem</span><span class="s4">;</span>
+
+    <span class="s7">font-weight</span><span class="s4">: </span><span class="s8">bold</span><span class="s4">;</span>
+
+    <span class="s7">text-align</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+
+    <span class="s7">animation</span><span class="s4">: </span><span class="s5">fadeOut </span><span class="s9">3</span><span class="s8">s ease-in-out forwards</span><span class="s4">;</span>
+
+<span class="s4">}</span>
+
+<span class="s11">@keyframes </span><span class="s5">fadeOut </span><span class="s4">{</span>
+
+    <span class="s5">0% </span><span class="s4">{ </span><span class="s7">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">; }</span>
+
+    <span class="s5">100% </span><span class="s4">{ </span><span class="s7">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s7">visibility</span><span class="s4">: </span><span class="s8">hidden</span><span class="s4">; }</span>
+
+<span class="s4">}</span>
+
+
+    <span class="s5">body </span><span class="s4">{</span>
+    <span class="s7">font-family</span><span class="s4">: </span><span class="s8">&quot;Poppins&quot;</span><span class="s4">, </span><span class="s8">sans-serif</span><span class="s4">;</span>
+    <span class="s7">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s8">deg</span><span class="s4">, </span><span class="s10">#89CFF0</span><span class="s4">, </span><span class="s10">#4682B4</span><span class="s4">, </span><span class="s10">#1E3A8A</span><span class="s4">);</span>
+    <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+    <span class="s7">text-align</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+    <span class="s7">padding-top</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s6">/* ⬅️ changed from 50px to 0 */</span>
+    <span class="s7">margin</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;       </span><span class="s6">/* ⬅️ ensure no default margin from browser */</span>
+    <span class="s7">overflow</span><span class="s4">: </span><span class="s8">auto</span><span class="s4">;</span>
+<span class="s4">}</span>
+    <span class="s4">.</span><span class="s5">container </span><span class="s4">{</span>
+
+        <span class="s7">background</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+
+        <span class="s7">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+        <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+        <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0</span><span class="s8">px </span><span class="s9">4</span><span class="s8">px </span><span class="s9">10</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.1</span><span class="s4">);</span>
+        <span class="s7">color</span><span class="s4">: </span><span class="s8">black</span><span class="s4">;</span>
+        <span class="s7">width</span><span class="s4">: </span><span class="s9">90</span><span class="s4">%;</span>
+        <span class="s7">max-width</span><span class="s4">: </span><span class="s9">800</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s5">form </span><span class="s4">{</span>
+        <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+        <span class="s7">flex-wrap</span><span class="s4">: </span><span class="s8">wrap</span><span class="s4">;</span>
+        <span class="s7">gap</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s5">input</span><span class="s4">, </span><span class="s5">select</span><span class="s4">, </span><span class="s5">button </span><span class="s4">{</span>
+        <span class="s7">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+        <span class="s7">border</span><span class="s4">: </span><span class="s9">1</span><span class="s8">px solid </span><span class="s10">#ccc</span><span class="s4">;</span>
+        <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">update-btn </span><span class="s4">{</span>
+        <span class="s7">background</span><span class="s4">: </span><span class="s8">green</span><span class="s4">;</span>
+        <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+        <span class="s7">cursor</span><span class="s4">: </span><span class="s8">pointer</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s5">table </span><span class="s4">{</span>
+        <span class="s7">width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span>
+        <span class="s7">margin-top</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+        <span class="s7">border-collapse</span><span class="s4">: </span><span class="s8">collapse</span><span class="s4">;</span>
+    <span class="s4">}</span>
+
+    <span class="s5">th</span><span class="s4">, </span><span class="s5">td </span><span class="s4">{</span>
+        <span class="s7">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+        <span class="s7">text-align</span><span class="s4">: </span><span class="s8">left</span><span class="s4">;</span>
+        <span class="s7">border-bottom</span><span class="s4">: </span><span class="s9">1</span><span class="s8">px solid </span><span class="s10">#ccc</span><span class="s4">;</span>
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">status-new </span><span class="s4">{</span>
+        <span class="s7">background</span><span class="s4">: </span><span class="s8">blue</span><span class="s4">;</span>
+        <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">status-in-progress </span><span class="s4">{</span>
+        <span class="s7">background</span><span class="s4">: </span><span class="s8">yellow</span><span class="s4">;</span>
+        <span class="s7">color</span><span class="s4">: </span><span class="s8">black</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">status-completed </span><span class="s4">{</span>
+
+        <span class="s7">background</span><span class="s4">: </span><span class="s8">green</span><span class="s4">;</span>
+
+        <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">action-btn </span><span class="s4">{</span>
+
+        <span class="s7">cursor</span><span class="s4">: </span><span class="s8">pointer</span><span class="s4">;</span>
+
+        <span class="s7">padding</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+
+        <span class="s7">border</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+
+        <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px</span><span class="s4">;</span>
+
+        <span class="s7">margin</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">edit-btn </span><span class="s4">{</span>
+
+    <span class="s7">background</span><span class="s4">: </span><span class="s8">orange</span><span class="s4">; </span><span class="s6">/* Change this to your preferred color */</span>
+
+    <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+
+    <span class="s7">cursor</span><span class="s4">: </span><span class="s8">pointer</span><span class="s4">;</span>
+
+    <span class="s7">padding</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s7">border</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+
+    <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s7">margin</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px</span><span class="s4">;</span>
+
+<span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">delete-btn </span><span class="s4">{</span>
+
+        <span class="s7">background</span><span class="s4">: </span><span class="s8">red</span><span class="s4">;</span>
+
+        <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+    <span class="s5">canvas </span><span class="s4">{</span>
+
+        <span class="s7">margin-top</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+
+        <span class="s7">max-width</span><span class="s4">: </span><span class="s9">400</span><span class="s8">px</span><span class="s4">;</span>
+
+    <span class="s4">}</span>
+
+
+    <span class="s4">.</span><span class="s5">view-calendar-btn </span><span class="s4">{</span>
+    <span class="s7">background</span><span class="s4">: </span><span class="s10">#ff5722</span><span class="s4">;</span>
+    <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+    <span class="s7">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+    <span class="s7">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+    <span class="s7">font-weight</span><span class="s4">: </span><span class="s9">600</span><span class="s4">;</span>
+    <span class="s7">border</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+    <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">;</span>
+    <span class="s7">text-decoration</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+    <span class="s7">display</span><span class="s4">: </span><span class="s8">inline-block</span><span class="s4">;</span>
+    <span class="s7">margin-top</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+    <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 12</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">87</span><span class="s4">, </span><span class="s9">34</span><span class="s4">, </span><span class="s9">0.6</span><span class="s4">);</span>
+    <span class="s7">transition</span><span class="s4">: </span><span class="s8">all </span><span class="s9">0.3</span><span class="s8">s ease-in-out</span><span class="s4">;</span>
+    <span class="s7">animation</span><span class="s4">: </span><span class="s5">pulse </span><span class="s9">2</span><span class="s8">s infinite</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">view-calendar-btn</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+    <span class="s7">background</span><span class="s4">: </span><span class="s10">#e64a19</span><span class="s4">;</span>
+    <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 20</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">87</span><span class="s4">, </span><span class="s9">34</span><span class="s4">, </span><span class="s9">0.8</span><span class="s4">);</span>
+    <span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1.05</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s11">@keyframes </span><span class="s5">pulse </span><span class="s4">{</span>
+    <span class="s5">0% </span><span class="s4">{</span>
+        <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 10</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">87</span><span class="s4">, </span><span class="s9">34</span><span class="s4">, </span><span class="s9">0.5</span><span class="s4">);</span>
+    <span class="s4">}</span>
+    <span class="s5">50% </span><span class="s4">{</span>
+        <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 20</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">87</span><span class="s4">, </span><span class="s9">34</span><span class="s4">, </span><span class="s9">0.9</span><span class="s4">);</span>
+    <span class="s4">}</span>
+    <span class="s5">100% </span><span class="s4">{</span>
+        <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 10</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">87</span><span class="s4">, </span><span class="s9">34</span><span class="s4">, </span><span class="s9">0.5</span><span class="s4">);</span>
+    <span class="s4">}</span>
+<span class="s4">}</span>
+
+
+
+
+ <span class="s4">.</span><span class="s5">navbar </span><span class="s4">{</span>
+    <span class="s7">width</span><span class="s4">: </span><span class="s9">85</span><span class="s4">%;</span>
+    <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+    <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+    <span class="s7">align-items</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+    <span class="s7">background</span><span class="s4">: </span><span class="s10">#ffffff</span><span class="s4">;</span>
+    <span class="s7">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px </span><span class="s9">40</span><span class="s8">px</span><span class="s4">;</span>
+    <span class="s7">margin</span><span class="s4">: </span><span class="s9">25</span><span class="s8">px auto</span><span class="s4">;</span>
+    <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">14</span><span class="s8">px</span><span class="s4">;</span>
+    <span class="s7">border</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px solid </span><span class="s10">#0052cc</span><span class="s4">;</span>
+    <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 6</span><span class="s8">px </span><span class="s9">20</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.1</span><span class="s4">);</span>
+    <span class="s7">font-family</span><span class="s4">: </span><span class="s8">&quot;Segoe UI&quot;</span><span class="s4">, </span><span class="s8">sans-serif</span><span class="s4">;</span>
+    <span class="s7">position</span><span class="s4">: </span><span class="s8">relative</span><span class="s4">;</span>
+    <span class="s7">z-index</span><span class="s4">: </span><span class="s9">1000</span><span class="s4">;</span>
+    <span class="s7">animation</span><span class="s4">: </span><span class="s5">fadeInNav </span><span class="s9">0.6</span><span class="s8">s ease-in-out both</span><span class="s4">;</span>
+    <span class="s7">gap</span><span class="s4">: </span><span class="s9">60</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+
+<span class="s11">@keyframes </span><span class="s5">fadeInNav </span><span class="s4">{</span>
+  <span class="s5">from </span><span class="s4">{</span>
+    <span class="s7">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s7">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(-</span><span class="s9">15</span><span class="s8">px</span><span class="s4">);</span>
+  <span class="s4">}</span>
+  <span class="s5">to </span><span class="s4">{</span>
+    <span class="s7">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+    <span class="s7">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">0</span><span class="s4">);</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">nav-brand </span><span class="s4">{</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">26</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s9">700</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#0052cc</span><span class="s4">;</span>
+  <span class="s7">text-shadow</span><span class="s4">: </span><span class="s9">1</span><span class="s8">px </span><span class="s9">1</span><span class="s8">px </span><span class="s9">2</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.05</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">nav-links a </span><span class="s4">{</span>
+  <span class="s7">margin-left</span><span class="s4">: </span><span class="s9">28</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">flex-end</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#003d99</span><span class="s4">;</span>
+  <span class="s7">text-decoration</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s9">0.3</span><span class="s8">s ease all</span><span class="s4">;</span>
+  <span class="s7">position</span><span class="s4">: </span><span class="s8">relative</span><span class="s4">;</span>
+  <span class="s7">gap</span><span class="s4">: </span><span class="s9">28</span><span class="s8">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+
+
+<span class="s4">.</span><span class="s5">nav-links a</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s10">#0052cc</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 8</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s6">/* Optional underline animation */</span>
+<span class="s4">.</span><span class="s5">nav-links a</span><span class="s4">::</span><span class="s5">after </span><span class="s4">{</span>
+  <span class="s7">content</span><span class="s4">: </span><span class="s8">&quot;&quot;</span><span class="s4">;</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">block</span><span class="s4">;</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">0</span><span class="s4">%;</span>
+  <span class="s7">height</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s8">width </span><span class="s9">0.3</span><span class="s8">s</span><span class="s4">;</span>
+  <span class="s7">position</span><span class="s4">: </span><span class="s8">absolute</span><span class="s4">;</span>
+  <span class="s7">bottom</span><span class="s4">: </span><span class="s9">4</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">left</span><span class="s4">: </span><span class="s9">50</span><span class="s4">%;</span>
+  <span class="s7">transform</span><span class="s4">: </span><span class="s5">translateX</span><span class="s4">(-</span><span class="s9">50</span><span class="s4">%);</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">nav-links a</span><span class="s4">:</span><span class="s5">hover</span><span class="s4">::</span><span class="s5">after </span><span class="s4">{</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">60</span><span class="s4">%;</span>
+<span class="s4">}</span>
+<span class="s4">.</span><span class="s5">status-testing </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s8">purple</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+<span class="s4">}</span>
+<span class="s6">/* 🌌 Modal Fullscreen Backdrop */</span>
+<span class="s5">#singleKanbanModal </span><span class="s4">{</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+  <span class="s7">position</span><span class="s4">: </span><span class="s8">fixed</span><span class="s4">;</span>
+  <span class="s7">top</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s7">left</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">100</span><span class="s8">vw</span><span class="s4">;</span>
+  <span class="s7">height</span><span class="s4">: </span><span class="s9">100</span><span class="s8">vh</span><span class="s4">;</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.45</span><span class="s4">);</span>
+  <span class="s7">backdrop-filter</span><span class="s4">: </span><span class="s5">blur</span><span class="s4">(</span><span class="s9">10</span><span class="s8">px</span><span class="s4">);</span>
+  <span class="s7">z-index</span><span class="s4">: </span><span class="s9">9999</span><span class="s4">;</span>
+  <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+  <span class="s7">align-items</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🌌 Modal Backdrop */</span>
+<span class="s5">#singleKanbanModal </span><span class="s4">{</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+  <span class="s7">position</span><span class="s4">: </span><span class="s8">fixed</span><span class="s4">;</span>
+  <span class="s7">top</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s7">left</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">100</span><span class="s8">vw</span><span class="s4">;</span>
+  <span class="s7">height</span><span class="s4">: </span><span class="s9">100</span><span class="s8">vh</span><span class="s4">;</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.5</span><span class="s4">);</span>
+  <span class="s7">backdrop-filter</span><span class="s4">: </span><span class="s5">blur</span><span class="s4">(</span><span class="s9">10</span><span class="s8">px</span><span class="s4">);</span>
+  <span class="s7">z-index</span><span class="s4">: </span><span class="s9">9999</span><span class="s4">;</span>
+  <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+  <span class="s7">align-items</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 📦 Kanban Modal */</span>
+<span class="s5">#singleKanbanModal </span><span class="s4">.</span><span class="s5">modal-content </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.08</span><span class="s4">);</span>
+  <span class="s7">backdrop-filter</span><span class="s4">: </span><span class="s5">blur</span><span class="s4">(</span><span class="s9">20</span><span class="s8">px</span><span class="s4">);</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">18</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">30</span><span class="s8">px </span><span class="s9">40</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">95</span><span class="s4">%;</span>
+  <span class="s7">max-width</span><span class="s4">: </span><span class="s9">1200</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">max-height</span><span class="s4">: </span><span class="s9">90</span><span class="s8">vh</span><span class="s4">;</span>
+  <span class="s7">overflow-y</span><span class="s4">: </span><span class="s8">auto</span><span class="s4">;</span>
+  <span class="s7">border</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px solid </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.2</span><span class="s4">);</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 10</span><span class="s8">px </span><span class="s9">40</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.4</span><span class="s4">);</span>
+  <span class="s7">animation</span><span class="s4">: </span><span class="s5">fadeIn </span><span class="s9">0.4</span><span class="s8">s ease</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* ✅ Modal Title */</span>
+<span class="s5">#singleTaskTitle </span><span class="s4">{</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">26</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s9">800</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#ffffff</span><span class="s4">;</span>
+  <span class="s7">text-align</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+  <span class="s7">margin-bottom</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">text-shadow</span><span class="s4">: </span><span class="s9">0 0 8</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.6</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 📊 Kanban Board */</span>
+<span class="s5">#singleKanbanBoard </span><span class="s4">{</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+  <span class="s7">gap</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">space-evenly</span><span class="s4">;</span>
+  <span class="s7">flex-wrap</span><span class="s4">: </span><span class="s8">wrap</span><span class="s4">;</span>
+  <span class="s7">align-items</span><span class="s4">: </span><span class="s8">stretch</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🧊 Equal-sized Columns */</span>
+<span class="s4">.</span><span class="s5">kanban-column </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s8">to bottom right</span><span class="s4">, </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">0.12</span><span class="s4">), </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">0.08</span><span class="s4">));</span>
+  <span class="s7">backdrop-filter</span><span class="s4">: </span><span class="s5">blur</span><span class="s4">(</span><span class="s9">12</span><span class="s8">px</span><span class="s4">);</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">14</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">240</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">height</span><span class="s4">: </span><span class="s9">430</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">flex-grow</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+  <span class="s7">flex-shrink</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+  <span class="s7">flex-direction</span><span class="s4">: </span><span class="s8">column</span><span class="s4">;</span>
+  <span class="s7">border</span><span class="s4">: </span><span class="s9">1</span><span class="s8">px solid </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.2</span><span class="s4">);</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 10</span><span class="s8">px </span><span class="s9">25</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.15</span><span class="s4">), </span><span class="s8">inset </span><span class="s9">0 0 8</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.08</span><span class="s4">);</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s5">transform </span><span class="s9">0.3</span><span class="s8">s ease</span><span class="s4">, </span><span class="s5">box-shadow </span><span class="s9">0.3</span><span class="s8">s ease</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">kanban-column</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+  <span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1.03</span><span class="s4">);</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 0 16</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">0.15</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🏷️ Column Heading */</span>
+<span class="s4">.</span><span class="s5">single-kanban-column h4 </span><span class="s4">{</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">18</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s9">600</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#fff</span><span class="s4">;</span>
+  <span class="s7">text-align</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+  <span class="s7">margin-bottom</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">border-bottom</span><span class="s4">: </span><span class="s9">1</span><span class="s8">px solid </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.2</span><span class="s4">);</span>
+  <span class="s7">padding-bottom</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">text-shadow</span><span class="s4">: </span><span class="s9">0 0 4</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.5</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🧩 Task List Container */</span>
+<span class="s4">.</span><span class="s5">single-kanban-tasks </span><span class="s4">{</span>
+  <span class="s7">flex-grow</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+  <span class="s7">overflow-y</span><span class="s4">: </span><span class="s8">auto</span><span class="s4">;</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+  <span class="s7">flex-direction</span><span class="s4">: </span><span class="s8">column</span><span class="s4">;</span>
+  <span class="s7">gap</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">margin-top</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding-right</span><span class="s4">: </span><span class="s9">6</span><span class="s8">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 📝 Task Card with 3D Effect */</span>
+<span class="s4">.</span><span class="s5">single-kanban-task </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">145</span><span class="s8">deg</span><span class="s4">, </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">0.2</span><span class="s4">), </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">0.05</span><span class="s4">));</span>
+  <span class="s7">border-left</span><span class="s4">: </span><span class="s9">6</span><span class="s8">px solid </span><span class="s10">#00bfff</span><span class="s4">;</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#f1f1f1</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">15</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s9">600</span><span class="s4">;</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">4</span><span class="s8">px </span><span class="s9">4</span><span class="s8">px </span><span class="s9">12</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.25</span><span class="s4">),</span>
+              <span class="s4">-</span><span class="s9">2</span><span class="s8">px </span><span class="s4">-</span><span class="s9">2</span><span class="s8">px </span><span class="s9">8</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">255</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s7">cursor</span><span class="s4">: </span><span class="s8">grab</span><span class="s4">;</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s8">all </span><span class="s9">0.3</span><span class="s8">s ease</span><span class="s4">;</span>
+  <span class="s7">text-shadow</span><span class="s4">: </span><span class="s9">0 0 2</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.5</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">single-kanban-task</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+  <span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1.06</span><span class="s4">) </span><span class="s5">rotate</span><span class="s4">(</span><span class="s9">0.3</span><span class="s8">deg</span><span class="s4">);</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">255</span><span class="s4">, </span><span class="s9">0.3</span><span class="s4">);</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">6</span><span class="s8">px </span><span class="s9">6</span><span class="s8">px </span><span class="s9">16</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.3</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🔤 Optional small text */</span>
+<span class="s4">.</span><span class="s5">single-kanban-task small </span><span class="s4">{</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">block</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">13</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#ddd</span><span class="s4">;</span>
+  <span class="s7">margin-top</span><span class="s4">: </span><span class="s9">4</span><span class="s8">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* ✅ Done Button */</span>
+<span class="s5">#kanbanDoneBtn </span><span class="s4">{</span>
+  <span class="s7">margin</span><span class="s4">: </span><span class="s9">30</span><span class="s8">px auto </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">block</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px </span><span class="s9">24</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">background-color</span><span class="s4">: </span><span class="s10">#00ffc6</span><span class="s4">;</span>
+  <span class="s7">border</span><span class="s4">: </span><span class="s8">none</span><span class="s4">;</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s9">600</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">cursor</span><span class="s4">: </span><span class="s8">pointer</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#000</span><span class="s4">;</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s8">background </span><span class="s9">0.3</span><span class="s8">s ease</span><span class="s4">, </span><span class="s5">transform </span><span class="s9">0.2</span><span class="s8">s ease</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s5">#kanbanDoneBtn</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+  <span class="s7">background-color</span><span class="s4">: </span><span class="s10">#00e6b3</span><span class="s4">;</span>
+  <span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1.05</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s6">/* ✨ Animation */</span>
+<span class="s11">@keyframes </span><span class="s5">fadeIn </span><span class="s4">{</span>
+  <span class="s5">from </span><span class="s4">{ </span><span class="s7">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">; </span><span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">0.95</span><span class="s4">); }</span>
+  <span class="s5">to   </span><span class="s4">{ </span><span class="s7">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">; </span><span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1</span><span class="s4">); }</span>
+<span class="s4">}</span>
+
+
+<span class="s6">/* ✅ CONTAINER for entire Kanban (ensure your page wraps in this) */</span>
+<span class="s4">.</span><span class="s5">container </span><span class="s4">{</span>
+  <span class="s7">max-width</span><span class="s4">: </span><span class="s9">1200</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">margin</span><span class="s4">: </span><span class="s9">0 </span><span class="s8">auto</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s10">#fff</span><span class="s4">;</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🌐 GLOBAL KANBAN STYLES */</span>
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">{</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+  <span class="s7">justify-content</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+  <span class="s7">gap</span><span class="s4">: </span><span class="s9">16</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">flex-wrap</span><span class="s4">: </span><span class="s8">nowrap</span><span class="s4">;</span>
+  <span class="s7">overflow-x</span><span class="s4">: </span><span class="s8">hidden</span><span class="s4">;       </span><span class="s6">/* Prevent horizontal scroll */</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">max-width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span>
+<span class="s4">}</span>
+
+
+
+
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">.</span><span class="s5">kanban-task </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+  <span class="s7">border-left</span><span class="s4">: </span><span class="s9">6</span><span class="s8">px solid </span><span class="s10">#2196f3</span><span class="s4">;</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">13</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s8">bold</span><span class="s4">;</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px </span><span class="s9">2</span><span class="s8">px </span><span class="s9">6</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s7">cursor</span><span class="s4">: </span><span class="s8">grab</span><span class="s4">;</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s5">transform </span><span class="s9">0.2</span><span class="s8">s ease</span><span class="s4">, </span><span class="s5">box-shadow </span><span class="s9">0.2</span><span class="s8">s ease</span><span class="s4">, </span><span class="s8">background </span><span class="s9">0.2</span><span class="s8">s ease</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s6">/* 🔍 Zoom + glow on hover */</span>
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">.</span><span class="s5">kanban-task</span><span class="s4">:</span><span class="s5">hover </span><span class="s4">{</span>
+  <span class="s7">transform</span><span class="s4">: </span><span class="s5">scale</span><span class="s4">(</span><span class="s9">1.05</span><span class="s4">);</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s10">#e3f2fd</span><span class="s4">;</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 6</span><span class="s8">px </span><span class="s9">12</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.2</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+
+
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">.</span><span class="s5">kanban-column </span><span class="s4">{</span>
+<span class="s7">background</span><span class="s4">: </span><span class="s5">linear-gradient</span><span class="s4">(</span><span class="s9">135</span><span class="s8">deg</span><span class="s4">, </span><span class="s10">#90caf9</span><span class="s4">, </span><span class="s10">#42a5f5</span><span class="s4">);</span>
+<span class="s7">border</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px solid </span><span class="s10">#1e88e5</span><span class="s4">;</span>
+
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">width</span><span class="s4">: </span><span class="s9">220</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">min-height</span><span class="s4">: </span><span class="s9">250</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">0 4</span><span class="s8">px </span><span class="s9">12</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s7">flex-shrink</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">transition</span><span class="s4">: </span><span class="s9">0.3</span><span class="s8">s ease</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">.</span><span class="s5">kanban-column h4 </span><span class="s4">{</span>
+  <span class="s7">text-align</span><span class="s4">: </span><span class="s8">center</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">18</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">margin-bottom</span><span class="s4">: </span><span class="s9">12</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">color</span><span class="s4">: </span><span class="s10">#333</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">.</span><span class="s5">kanban-tasks </span><span class="s4">{</span>
+  <span class="s7">flex-grow</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+  <span class="s7">display</span><span class="s4">: </span><span class="s8">flex</span><span class="s4">;</span>
+  <span class="s7">flex-direction</span><span class="s4">: </span><span class="s8">column</span><span class="s4">;</span>
+  <span class="s7">gap</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">overflow-y</span><span class="s4">: </span><span class="s8">auto</span><span class="s4">; </span><span class="s6">/* ✅ enable scroll */</span>
+  <span class="s7">min-height</span><span class="s4">: </span><span class="s9">100</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">max-height</span><span class="s4">: </span><span class="s9">500</span><span class="s8">px</span><span class="s4">; </span><span class="s6">/* adjust if needed */</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">.</span><span class="s5">global-kanban-wrapper </span><span class="s4">.</span><span class="s5">kanban-task </span><span class="s4">{</span>
+  <span class="s7">background</span><span class="s4">: </span><span class="s8">white</span><span class="s4">;</span>
+  <span class="s7">border-left</span><span class="s4">: </span><span class="s9">6</span><span class="s8">px solid </span><span class="s10">#2196f3</span><span class="s4">;</span>
+  <span class="s7">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-size</span><span class="s4">: </span><span class="s9">14</span><span class="s8">px</span><span class="s4">;</span>
+  <span class="s7">font-weight</span><span class="s4">: </span><span class="s8">bold</span><span class="s4">;</span>
+  <span class="s7">box-shadow</span><span class="s4">: </span><span class="s9">2</span><span class="s8">px </span><span class="s9">2</span><span class="s8">px </span><span class="s9">6</span><span class="s8">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0</span><span class="s4">,</span><span class="s9">0.1</span><span class="s4">);</span>
+  <span class="s7">cursor</span><span class="s4">: </span><span class="s8">grab</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s5">#globalKanbanBoard </span><span class="s4">{</span>
+  <span class="s7">opacity</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s7">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">20</span><span class="s8">px</span><span class="s4">);</span>
+  <span class="s7">animation</span><span class="s4">: </span><span class="s5">fadeInKanban </span><span class="s9">0.6</span><span class="s8">s ease-out </span><span class="s9">1</span><span class="s8">s forwards</span><span class="s4">; </span><span class="s6">/* ⏳ delay + animate */</span>
+<span class="s4">}</span>
+
+<span class="s11">@keyframes </span><span class="s5">fadeInKanban </span><span class="s4">{</span>
+  <span class="s5">to </span><span class="s4">{</span>
+    <span class="s7">opacity</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+    <span class="s7">transform</span><span class="s4">: </span><span class="s5">translateY</span><span class="s4">(</span><span class="s9">0</span><span class="s4">);</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s5">&lt;/style&gt;</span>
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">content %}</span>
+<span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;welcome-screen&quot;</span><span class="s5">&gt;</span><span class="s4">Welcome, Bluebird Family!</span><span class="s5">&lt;/div&gt;</span>
+
+<span class="s5">&lt;nav </span><span class="s7">class</span><span class="s8">=&quot;navbar&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;nav-brand&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+  <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;nav-links&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;a </span><span class="s7">href</span><span class="s8">=&quot;/calendar&quot;</span><span class="s5">&gt;</span><span class="s4">🗓️ Calendar</span><span class="s5">&lt;/a&gt;</span>
+    <span class="s5">&lt;a </span><span class="s7">href</span><span class="s8">=&quot;/task/&quot;</span><span class="s5">&gt;</span><span class="s4">📝 Task Form</span><span class="s5">&lt;/a&gt;</span>
+    <span class="s5">&lt;a </span><span class="s7">href</span><span class="s8">=&quot;/home/&quot;</span><span class="s5">&gt;</span><span class="s4">🏠 Home</span><span class="s5">&lt;/a&gt;</span>
+    <span class="s5">&lt;a </span><span class="s7">href</span><span class="s8">=&quot;/dashboard/&quot;</span><span class="s5">&gt;</span><span class="s4">📊 Dashboard</span><span class="s5">&lt;/a&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+<span class="s5">&lt;/nav&gt;</span>
+
+
+<span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;container&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;h2&gt;</span><span class="s4">Task Dashboard</span><span class="s5">&lt;/h2&gt;</span>
+
+  <span class="s5">&lt;form </span><span class="s7">id</span><span class="s8">=&quot;taskForm&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">display</span><span class="s4">: </span><span class="s8">grid</span><span class="s4">; </span><span class="s7">grid-template-columns</span><span class="s4">: </span><span class="s5">repeat</span><span class="s4">(</span><span class="s8">auto-fit</span><span class="s4">, </span><span class="s5">minmax</span><span class="s4">(</span><span class="s9">180</span><span class="s8">px</span><span class="s4">, </span><span class="s9">1</span><span class="s8">fr</span><span class="s4">)); </span><span class="s7">gap</span><span class="s4">: </span><span class="s9">10</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">grid-column</span><span class="s4">: </span><span class="s8">span </span><span class="s9">2</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;select </span><span class="s7">id</span><span class="s8">=&quot;projectSelector&quot; </span><span class="s7">onchange</span><span class="s8">=&quot;</span><span class="s4">handleProjectSelection()</span><span class="s8">&quot; </span><span class="s7">required style</span><span class="s8">=&quot;</span><span class="s7">width</span><span class="s4">: </span><span class="s9">70</span><span class="s4">%;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+        <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;&quot; </span><span class="s7">disabled selected</span><span class="s5">&gt;</span><span class="s4">Select Project</span><span class="s5">&lt;/option&gt;</span>
+      <span class="s5">&lt;/select&gt;</span>
+      <span class="s5">&lt;button </span><span class="s7">type</span><span class="s8">=&quot;button&quot; </span><span class="s7">onclick</span><span class="s8">=&quot;</span><span class="s4">editProject()</span><span class="s8">&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin-left</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">✏️</span><span class="s5">&lt;/button&gt;</span>
+      <span class="s5">&lt;button </span><span class="s7">type</span><span class="s8">=&quot;button&quot; </span><span class="s7">onclick</span><span class="s8">=&quot;</span><span class="s4">deleteProject()</span><span class="s8">&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin-left</span><span class="s4">: </span><span class="s9">5</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">🗑️</span><span class="s5">&lt;/button&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;projectTitle&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;New Project Name&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">display</span><span class="s4">:</span><span class="s8">none&quot; </span><span class="s7">oninput</span><span class="s8">=&quot;</span><span class="s4">generateTicketAndTaskKey()</span><span class="s8">&quot; </span><span class="s5">/&gt;</span>
+
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;taskName&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;Task Name&quot; </span><span class="s7">required oninput</span><span class="s8">=&quot;</span><span class="s4">generateTicketAndTaskKey()</span><span class="s8">&quot; </span><span class="s5">/&gt;</span>
+
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;ticketId&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;Ticket ID&quot; </span><span class="s7">readonly</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;taskKey&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;Auto Task Key&quot; </span><span class="s7">readonly</span><span class="s5">&gt;</span>
+
+
+
+    <span class="s5">&lt;select </span><span class="s7">id</span><span class="s8">=&quot;priority&quot; </span><span class="s7">required</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;&quot; </span><span class="s7">disabled selected</span><span class="s5">&gt;</span><span class="s4">Priority</span><span class="s5">&lt;/option&gt;</span>
+      <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;High&quot;</span><span class="s5">&gt;</span><span class="s4">High</span><span class="s5">&lt;/option&gt;</span>
+      <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;Medium&quot;</span><span class="s5">&gt;</span><span class="s4">Medium</span><span class="s5">&lt;/option&gt;</span>
+      <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;Low&quot;</span><span class="s5">&gt;</span><span class="s4">Low</span><span class="s5">&lt;/option&gt;</span>
+    <span class="s5">&lt;/select&gt;</span>
+
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;missionHead&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;Mission Head&quot; </span><span class="s7">required</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">grid-column</span><span class="s4">: </span><span class="s8">span </span><span class="s9">1</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;select </span><span class="s7">id</span><span class="s8">=&quot;employeeSelector&quot; </span><span class="s7">onchange</span><span class="s8">=&quot;</span><span class="s4">handleEmployeeSelection()</span><span class="s8">&quot; </span><span class="s7">required style</span><span class="s8">=&quot;</span><span class="s7">width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;&quot; </span><span class="s7">disabled selected</span><span class="s5">&gt;</span><span class="s4">Select Employee</span><span class="s5">&lt;/option&gt;</span>
+  <span class="s5">&lt;/select&gt;</span>
+
+<span class="s5">&lt;/div&gt;</span>
+
+<span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;employeeName&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;New Employee Name&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">display</span><span class="s4">:</span><span class="s8">none&quot; </span><span class="s5">/&gt;</span>
+
+
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;number&quot; </span><span class="s7">id</span><span class="s8">=&quot;timeTaken&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;Time Taken (hrs)&quot; </span><span class="s7">required</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;date&quot; </span><span class="s7">id</span><span class="s8">=&quot;date&quot; </span><span class="s7">required</span><span class="s5">&gt;</span>
+
+    <span class="s5">&lt;select </span><span class="s7">id</span><span class="s8">=&quot;status&quot; </span><span class="s7">required</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;&quot; </span><span class="s7">disabled selected</span><span class="s5">&gt;</span><span class="s4">Status</span><span class="s5">&lt;/option&gt;</span>
+  <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;New&quot;</span><span class="s5">&gt;</span><span class="s4">New</span><span class="s5">&lt;/option&gt;</span>
+  <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;In-Progress&quot;</span><span class="s5">&gt;</span><span class="s4">In-Progress</span><span class="s5">&lt;/option&gt;</span>
+  <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;Testing&quot;</span><span class="s5">&gt;</span><span class="s4">Testing</span><span class="s5">&lt;/option&gt;</span>
+  <span class="s5">&lt;option </span><span class="s7">value</span><span class="s8">=&quot;Completed&quot;</span><span class="s5">&gt;</span><span class="s4">Completed</span><span class="s5">&lt;/option&gt;</span>
+<span class="s5">&lt;/select&gt;</span>
+
+
+    <span class="s5">&lt;button </span><span class="s7">type</span><span class="s8">=&quot;submit&quot; </span><span class="s7">id</span><span class="s8">=&quot;updateBtn&quot; </span><span class="s7">class</span><span class="s8">=&quot;update-btn&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">grid-column</span><span class="s4">: </span><span class="s8">span </span><span class="s9">2</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">Add Task</span><span class="s5">&lt;/button&gt;</span>
+  <span class="s5">&lt;/form&gt;</span>
+
+
+
+
+<span class="s6">&lt;!-- 🌐 GLOBAL KANBAN --&gt;</span>
+<span class="s5">&lt;div </span><span class="s7">id</span><span class="s8">=&quot;globalKanbanBoard&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin</span><span class="s4">: </span><span class="s9">30</span><span class="s8">px auto</span><span class="s4">; </span><span class="s7">width</span><span class="s4">: </span><span class="s9">95</span><span class="s4">%;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;h2 </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">text-align</span><span class="s4">:</span><span class="s8">center</span><span class="s4">; </span><span class="s7">margin-bottom</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">🌐 Global Kanban Board</span><span class="s5">&lt;/h2&gt;</span>
+  <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;global-kanban-wrapper&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">id</span><span class="s8">=&quot;kanban-New&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;h4&gt;</span><span class="s4">🆕 New</span><span class="s5">&lt;/h4&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">ondrop</span><span class="s8">=&quot;</span><span class="s4">drop(event)</span><span class="s8">&quot; </span><span class="s7">ondragover</span><span class="s8">=&quot;</span><span class="s4">allowDrop(event)</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">id</span><span class="s8">=&quot;kanban-In-Progress&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;h4&gt;</span><span class="s4">🚧 In-Progress</span><span class="s5">&lt;/h4&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">ondrop</span><span class="s8">=&quot;</span><span class="s4">drop(event)</span><span class="s8">&quot; </span><span class="s7">ondragover</span><span class="s8">=&quot;</span><span class="s4">allowDrop(event)</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">id</span><span class="s8">=&quot;kanban-Testing&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;h4&gt;</span><span class="s4">🧪 Testing</span><span class="s5">&lt;/h4&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">ondrop</span><span class="s8">=&quot;</span><span class="s4">drop(event)</span><span class="s8">&quot; </span><span class="s7">ondragover</span><span class="s8">=&quot;</span><span class="s4">allowDrop(event)</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">id</span><span class="s8">=&quot;kanban-Completed&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;h4&gt;</span><span class="s4">✅ Completed</span><span class="s5">&lt;/h4&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">ondrop</span><span class="s8">=&quot;</span><span class="s4">drop(event)</span><span class="s8">&quot; </span><span class="s7">ondragover</span><span class="s8">=&quot;</span><span class="s4">allowDrop(event)</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+<span class="s5">&lt;/div&gt;</span>
+
+
+<span class="s5">&lt;br&gt;</span>
+  <span class="s5">&lt;br&gt;</span>
+  <span class="s5">&lt;input </span><span class="s7">type</span><span class="s8">=&quot;text&quot; </span><span class="s7">id</span><span class="s8">=&quot;searchTask&quot; </span><span class="s7">oninput</span><span class="s8">=&quot;</span><span class="s4">loadTasks(</span><span class="s9">1</span><span class="s4">)</span><span class="s8">&quot; </span><span class="s7">placeholder</span><span class="s8">=&quot;🔍 Search by task name...&quot;</span>
+  <span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px </span><span class="s9">0</span><span class="s4">; </span><span class="s7">padding</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px </span><span class="s9">12</span><span class="s8">px</span><span class="s4">; </span><span class="s7">width</span><span class="s4">: </span><span class="s9">80</span><span class="s4">%; </span><span class="s7">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s8">px</span><span class="s4">; </span><span class="s7">border</span><span class="s4">: </span><span class="s9">3</span><span class="s8">px solid </span><span class="s10">#ccc</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+
+  <span class="s5">&lt;h3 </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin-top</span><span class="s4">: </span><span class="s9">30</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">All Tasks Grouped by Project</span><span class="s5">&lt;/h3&gt;</span>
+  <span class="s5">&lt;div </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">overflow-x</span><span class="s4">:</span><span class="s8">auto</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;table </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%; </span><span class="s7">border-collapse</span><span class="s4">: </span><span class="s8">collapse</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;thead&gt;</span>
+        <span class="s5">&lt;tr&gt;</span>
+          <span class="s5">&lt;th&gt;</span><span class="s4">Task Name</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Task Key</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Ticket</span><span class="s5">&lt;/th&gt;</span>
+          <span class="s5">&lt;th&gt;</span><span class="s4">Priority</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Mission Head</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Employee</span><span class="s5">&lt;/th&gt;</span>
+          <span class="s5">&lt;th&gt;</span><span class="s4">Time</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Date</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Status</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Actions</span><span class="s5">&lt;/th&gt;</span>
+        <span class="s5">&lt;/tr&gt;</span>
+      <span class="s5">&lt;/thead&gt;</span>
+      <span class="s5">&lt;tbody </span><span class="s7">id</span><span class="s8">=&quot;taskList&quot;</span><span class="s5">&gt;&lt;/tbody&gt;</span>
+    <span class="s5">&lt;/table&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">id</span><span class="s8">=&quot;paginationControls&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">text-align</span><span class="s4">:</span><span class="s8">center</span><span class="s4">; </span><span class="s7">margin</span><span class="s4">:</span><span class="s9">10</span><span class="s8">px </span><span class="s9">0</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+
+  <span class="s5">&lt;h3 </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin-top</span><span class="s4">: </span><span class="s9">40</span><span class="s8">px</span><span class="s4">; </span><span class="s7">margin-bottom</span><span class="s4">: </span><span class="s9">20</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">Task Status Distribution</span><span class="s5">&lt;/h3&gt;</span>
+<span class="s5">&lt;canvas </span><span class="s7">id</span><span class="s8">=&quot;taskChart&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">margin</span><span class="s4">: </span><span class="s9">0 </span><span class="s8">auto </span><span class="s9">40</span><span class="s8">px</span><span class="s4">; </span><span class="s7">display</span><span class="s4">: </span><span class="s8">block</span><span class="s4">; </span><span class="s7">max-width</span><span class="s4">: </span><span class="s9">600</span><span class="s8">px</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/canvas&gt;</span>
+
+
+  <span class="s5">&lt;table&gt;</span>
+    <span class="s5">&lt;thead&gt;&lt;tr&gt;&lt;th&gt;</span><span class="s4">Status</span><span class="s5">&lt;/th&gt;&lt;th&gt;</span><span class="s4">Count</span><span class="s5">&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;</span>
+    <span class="s5">&lt;tbody </span><span class="s7">id</span><span class="s8">=&quot;statusCount&quot;</span><span class="s5">&gt;&lt;/tbody&gt;</span>
+  <span class="s5">&lt;/table&gt;</span>
+
+  <span class="s5">&lt;a </span><span class="s7">href</span><span class="s8">=&quot;/calendar&quot; </span><span class="s7">class</span><span class="s8">=&quot;view-calendar-btn&quot;</span><span class="s5">&gt;</span><span class="s4">📅 View Calendar</span><span class="s5">&lt;/a&gt;</span>
+<span class="s5">&lt;div </span><span class="s7">id</span><span class="s8">=&quot;singleKanbanModal&quot;</span><span class="s5">&gt;</span>
+  <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;modal-content&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;h2 </span><span class="s7">id</span><span class="s8">=&quot;singleTaskTitle&quot; </span><span class="s7">style</span><span class="s8">=&quot;</span><span class="s7">color</span><span class="s4">:</span><span class="s8">white</span><span class="s4">; </span><span class="s7">text-align</span><span class="s4">:</span><span class="s8">center</span><span class="s4">;</span><span class="s8">&quot;</span><span class="s5">&gt;&lt;/h2&gt;</span>
+    <span class="s5">&lt;div </span><span class="s7">id</span><span class="s8">=&quot;singleKanbanBoard&quot;</span><span class="s5">&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">data-status</span><span class="s8">=&quot;New&quot;</span><span class="s5">&gt;</span>
+        <span class="s5">&lt;h4&gt;</span><span class="s4">🆕 New</span><span class="s5">&lt;/h4&gt;&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">id</span><span class="s8">=&quot;single-New&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+      <span class="s5">&lt;/div&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">data-status</span><span class="s8">=&quot;In-Progress&quot;</span><span class="s5">&gt;</span>
+        <span class="s5">&lt;h4&gt;</span><span class="s4">🚧 In-Progress</span><span class="s5">&lt;/h4&gt;&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">id</span><span class="s8">=&quot;single-In-Progress&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+      <span class="s5">&lt;/div&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">data-status</span><span class="s8">=&quot;Testing&quot;</span><span class="s5">&gt;</span>
+        <span class="s5">&lt;h4&gt;</span><span class="s4">🧪 Testing</span><span class="s5">&lt;/h4&gt;&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">id</span><span class="s8">=&quot;single-Testing&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+      <span class="s5">&lt;/div&gt;</span>
+      <span class="s5">&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-column&quot; </span><span class="s7">data-status</span><span class="s8">=&quot;Completed&quot;</span><span class="s5">&gt;</span>
+        <span class="s5">&lt;h4&gt;</span><span class="s4">✅ Completed</span><span class="s5">&lt;/h4&gt;&lt;div </span><span class="s7">class</span><span class="s8">=&quot;kanban-tasks&quot; </span><span class="s7">id</span><span class="s8">=&quot;single-Completed&quot;</span><span class="s5">&gt;&lt;/div&gt;</span>
+      <span class="s5">&lt;/div&gt;</span>
+    <span class="s5">&lt;/div&gt;</span>
+    <span class="s5">&lt;center&gt;&lt;button </span><span class="s7">id</span><span class="s8">=&quot;kanbanDoneBtn&quot; </span><span class="s7">onclick</span><span class="s8">=&quot;</span><span class="s4">closeSingleKanban()</span><span class="s8">&quot;</span><span class="s5">&gt;</span><span class="s4">✅ Done</span><span class="s5">&lt;/button&gt;&lt;/center&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+<span class="s5">&lt;/div&gt;</span>
+
+
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">scripts %}</span>
+<span class="s5">&lt;script </span><span class="s7">src</span><span class="s8">=&quot;https://cdn.jsdelivr.net/npm/chart.js&quot;</span><span class="s5">&gt;&lt;/script&gt;</span>
+
+<span class="s5">&lt;script&gt;</span>
+<span class="s11">let </span><span class="s4">chartInstance = </span><span class="s11">null</span><span class="s4">;</span>
+<span class="s11">let </span><span class="s4">currentPage = </span><span class="s9">1</span><span class="s4">;</span>
+<span class="s11">const </span><span class="s4">pageSize = </span><span class="s9">20</span><span class="s4">;</span>
+
+
+<span class="s11">function </span><span class="s4">getCookie(name) {</span>
+  <span class="s11">let </span><span class="s4">cookieValue = </span><span class="s11">null</span><span class="s4">;</span>
+  <span class="s11">if </span><span class="s4">(document.cookie &amp;&amp; document.cookie !== </span><span class="s8">&quot;&quot;</span><span class="s4">) {</span>
+    <span class="s11">const </span><span class="s4">cookies = document.cookie.split(</span><span class="s8">&quot;;&quot;</span><span class="s4">);</span>
+    <span class="s11">for </span><span class="s4">(</span><span class="s11">let </span><span class="s4">i = </span><span class="s9">0</span><span class="s4">; i &lt; cookies.length; i++) {</span>
+      <span class="s11">const </span><span class="s4">cookie = cookies[i].trim();</span>
+      <span class="s11">if </span><span class="s4">(cookie.startsWith(name + </span><span class="s8">&quot;=&quot;</span><span class="s4">)) {</span>
+        <span class="s4">cookieValue = decodeURIComponent(cookie.substring(name.length + </span><span class="s9">1</span><span class="s4">));</span>
+        <span class="s11">break</span><span class="s4">;</span>
+      <span class="s4">}</span>
+    <span class="s4">}</span>
+  <span class="s4">}</span>
+  <span class="s11">return </span><span class="s4">cookieValue;</span>
+<span class="s4">}</span>
+
+
+<span class="s11">function </span><span class="s4">allowDrop(ev) {</span>
+  <span class="s4">ev.preventDefault();</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">drag(ev) {</span>
+  <span class="s4">ev.dataTransfer.setData(</span><span class="s8">&quot;text/plain&quot;</span><span class="s4">, ev.target.id);</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">drop(ev) {</span>
+  <span class="s4">ev.preventDefault();</span>
+  <span class="s11">const </span><span class="s4">data = ev.dataTransfer.getData(</span><span class="s8">&quot;text/plain&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">taskElement = document.getElementById(data);</span>
+  <span class="s11">const </span><span class="s4">targetColumn = ev.target.closest(</span><span class="s8">&quot;.kanban-tasks&quot;</span><span class="s4">);</span>
+
+  <span class="s11">if </span><span class="s4">(taskElement &amp;&amp; targetColumn) {</span>
+    <span class="s4">targetColumn.appendChild(taskElement);</span>
+    <span class="s11">const </span><span class="s4">newStatus = targetColumn.parentElement.id.replace(</span><span class="s8">&quot;kanban-&quot;</span><span class="s4">, </span><span class="s8">&quot;&quot;</span><span class="s4">);</span>
+    <span class="s11">let </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+    <span class="s11">const </span><span class="s4">taskId = data.replace(</span><span class="s8">&quot;task-&quot;</span><span class="s4">, </span><span class="s8">&quot;&quot;</span><span class="s4">);</span>
+    <span class="s11">const </span><span class="s4">idx = tasks.findIndex(t =&gt; t.id == taskId);</span>
+
+    <span class="s11">if </span><span class="s4">(idx &gt; -</span><span class="s9">1</span><span class="s4">) {</span>
+      <span class="s4">tasks[idx].status = newStatus;</span>
+      <span class="s4">localStorage.setItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">, JSON.stringify(tasks));</span>
+
+
+        <span class="s6">// ✅ Trigger email if high priority</span>
+  <span class="s11">if </span><span class="s4">(tasks[idx].priority === </span><span class="s8">&quot;High&quot;</span><span class="s4">) {</span>
+    <span class="s4">fetch(</span><span class="s8">&quot;/send-high-priority-email/&quot;</span><span class="s4">, {</span>
+      <span class="s4">method: </span><span class="s8">&quot;POST&quot;</span><span class="s4">,</span>
+      <span class="s4">headers: {</span>
+        <span class="s8">&quot;Content-Type&quot;</span><span class="s4">: </span><span class="s8">&quot;application/json&quot;</span><span class="s4">,</span>
+        <span class="s8">&quot;X-CSRFToken&quot;</span><span class="s4">: getCookie(</span><span class="s8">&quot;csrftoken&quot;</span><span class="s4">)</span>
+      <span class="s4">},</span>
+      <span class="s4">body: JSON.stringify(tasks[idx])</span>
+    <span class="s4">})</span>
+    <span class="s4">.then(response =&gt; {</span>
+      <span class="s11">if </span><span class="s4">(response.ok) {</span>
+        <span class="s4">console.log(</span><span class="s8">&quot;📧 High-priority email triggered (Kanban Drop).&quot;</span><span class="s4">);</span>
+      <span class="s4">} </span><span class="s11">else </span><span class="s4">{</span>
+        <span class="s4">console.error(</span><span class="s8">&quot;❌ Email failed.&quot;</span><span class="s4">);</span>
+      <span class="s4">}</span>
+    <span class="s4">})</span>
+    <span class="s4">.catch(err =&gt; console.error(</span><span class="s8">&quot;⚠️ Email error:&quot;</span><span class="s4">, err));</span>
+  <span class="s4">}</span>
+
+
+      <span class="s4">document.getElementById(</span><span class="s8">&quot;taskForm&quot;</span><span class="s4">).reset();</span>
+      <span class="s4">populateProjectDropdown();</span>
+      <span class="s4">generateTicketAndTaskKey();</span>
+      <span class="s4">loadTasks();</span>
+      <span class="s4">renderKanbanBoard();</span>
+      <span class="s4">updateChart();</span>
+    <span class="s4">}</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">renderKanbanBoard() {</span>
+  <span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">statuses = [</span><span class="s8">&quot;New&quot;</span><span class="s4">, </span><span class="s8">&quot;In-Progress&quot;</span><span class="s4">, </span><span class="s8">&quot;Testing&quot;</span><span class="s4">, </span><span class="s8">&quot;Completed&quot;</span><span class="s4">];</span>
+  <span class="s4">statuses.forEach(status =&gt; {</span>
+    <span class="s11">const </span><span class="s4">column = document.querySelector(</span><span class="s8">`#kanban-</span><span class="s4">${status.replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;-&quot;</span><span class="s4">)} </span><span class="s8">.kanban-tasks`</span><span class="s4">);</span>
+    <span class="s11">if </span><span class="s4">(column) column.innerHTML = </span><span class="s8">''</span><span class="s4">;</span>
+  <span class="s4">});</span>
+
+  <span class="s4">tasks.forEach(task =&gt; {</span>
+    <span class="s11">const </span><span class="s4">taskCard = document.createElement(</span><span class="s8">&quot;div&quot;</span><span class="s4">);</span>
+    <span class="s4">taskCard.className = </span><span class="s8">&quot;kanban-task&quot;</span><span class="s4">;</span>
+    <span class="s4">taskCard.id = </span><span class="s8">`task-</span><span class="s4">${task.id}</span><span class="s8">`</span><span class="s4">;</span>
+    <span class="s4">taskCard.draggable = </span><span class="s11">true</span><span class="s4">;</span>
+    <span class="s4">taskCard.ondragstart = drag;</span>
+    <span class="s4">taskCard.innerHTML = </span><span class="s8">`&lt;strong&gt;</span><span class="s4">${task.taskName}</span><span class="s8">&lt;/strong&gt;&lt;br&gt;&lt;small&gt;</span><span class="s4">${task.projectTitle}</span><span class="s8">&lt;/small&gt;`</span><span class="s4">;</span>
+    <span class="s4">taskCard.style.borderLeftColor =</span>
+      <span class="s4">task.priority === </span><span class="s8">'High' </span><span class="s4">? </span><span class="s8">'red' </span><span class="s4">:</span>
+      <span class="s4">task.priority === </span><span class="s8">'Medium' </span><span class="s4">? </span><span class="s8">'orange' </span><span class="s4">: </span><span class="s8">'green'</span><span class="s4">;</span>
+
+    <span class="s11">const </span><span class="s4">column = document.querySelector(</span><span class="s8">`#kanban-</span><span class="s4">${task.status.replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;-&quot;</span><span class="s4">)} </span><span class="s8">.kanban-tasks`</span><span class="s4">);</span>
+    <span class="s11">if </span><span class="s4">(column) column.appendChild(taskCard);</span>
+  <span class="s4">});</span>
+<span class="s4">}</span>
+
+<span class="s4">document.addEventListener(</span><span class="s8">&quot;DOMContentLoaded&quot;</span><span class="s4">, () =&gt; {</span>
+  <span class="s4">renderKanbanBoard();</span>
+<span class="s4">});</span>
+
+<span class="s11">function </span><span class="s4">openSingleKanban(taskId) {</span>
+  <span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">task = tasks.find(t =&gt; t.id == taskId);</span>
+  <span class="s11">if </span><span class="s4">(!task) </span><span class="s11">return</span><span class="s4">;</span>
+
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;singleTaskTitle&quot;</span><span class="s4">).innerText = </span><span class="s8">`</span><span class="s4">${task.taskName} </span><span class="s8">(</span><span class="s4">${task.taskKey}</span><span class="s8">)`</span><span class="s4">;</span>
+  <span class="s4">[</span><span class="s8">&quot;New&quot;</span><span class="s4">, </span><span class="s8">&quot;In-Progress&quot;</span><span class="s4">, </span><span class="s8">&quot;Testing&quot;</span><span class="s4">, </span><span class="s8">&quot;Completed&quot;</span><span class="s4">].forEach(status =&gt; {</span>
+    <span class="s11">const </span><span class="s4">col = document.getElementById(</span><span class="s8">`single-</span><span class="s4">${status}</span><span class="s8">`</span><span class="s4">);</span>
+    <span class="s11">if </span><span class="s4">(col) col.innerHTML = </span><span class="s8">''</span><span class="s4">;</span>
+  <span class="s4">});</span>
+
+  <span class="s11">const </span><span class="s4">card = document.createElement(</span><span class="s8">&quot;div&quot;</span><span class="s4">);</span>
+  <span class="s4">card.className = </span><span class="s8">&quot;single-kanban-task&quot;</span><span class="s4">;</span>
+  <span class="s4">card.draggable = </span><span class="s11">true</span><span class="s4">;</span>
+  <span class="s4">card.id = </span><span class="s8">`task-</span><span class="s4">${task.id}</span><span class="s8">`</span><span class="s4">;</span>
+  <span class="s4">card.ondragstart = ev =&gt; {</span>
+    <span class="s4">ev.dataTransfer.setData(</span><span class="s8">&quot;text/plain&quot;</span><span class="s4">, ev.target.id);</span>
+  <span class="s4">};</span>
+  <span class="s4">card.innerHTML = </span><span class="s8">`</span><span class="s4">${task.taskName}</span><span class="s8">&lt;br&gt;&lt;small&gt;</span><span class="s4">${task.status}</span><span class="s8">&lt;/small&gt;`</span><span class="s4">;</span>
+  <span class="s4">card.style.borderLeftColor =</span>
+    <span class="s4">task.priority === </span><span class="s8">'High' </span><span class="s4">? </span><span class="s8">'red' </span><span class="s4">:</span>
+    <span class="s4">task.priority === </span><span class="s8">'Medium' </span><span class="s4">? </span><span class="s8">'orange' </span><span class="s4">: </span><span class="s8">'green'</span><span class="s4">;</span>
+
+  <span class="s11">const </span><span class="s4">col = document.getElementById(</span><span class="s8">`single-</span><span class="s4">${task.status}</span><span class="s8">`</span><span class="s4">);</span>
+  <span class="s11">if </span><span class="s4">(col) col.appendChild(card);</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;singleKanbanModal&quot;</span><span class="s4">).style.display = </span><span class="s8">&quot;flex&quot;</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">closeSingleKanban() {</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;singleKanbanModal&quot;</span><span class="s4">).style.display = </span><span class="s8">&quot;none&quot;</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s4">document.querySelectorAll(</span><span class="s8">&quot;#singleKanbanBoard .kanban-column&quot;</span><span class="s4">).forEach(col =&gt; {</span>
+  <span class="s4">col.ondragover = e =&gt; e.preventDefault();</span>
+  <span class="s4">col.ondrop = e =&gt; {</span>
+    <span class="s11">const </span><span class="s4">taskId = e.dataTransfer.getData(</span><span class="s8">&quot;text/plain&quot;</span><span class="s4">).replace(</span><span class="s8">&quot;task-&quot;</span><span class="s4">, </span><span class="s8">&quot;&quot;</span><span class="s4">);</span>
+    <span class="s11">const </span><span class="s4">newStatus = col.dataset.status;</span>
+    <span class="s11">let </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+    <span class="s11">const </span><span class="s4">idx = tasks.findIndex(t =&gt; t.id == taskId);</span>
+    <span class="s11">if </span><span class="s4">(idx &gt; -</span><span class="s9">1</span><span class="s4">) {</span>
+      <span class="s4">tasks[idx].status = newStatus;</span>
+      <span class="s4">localStorage.setItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">, JSON.stringify(tasks));</span>
+
+
+        <span class="s6">// ✅ Trigger email if high priority</span>
+  <span class="s11">if </span><span class="s4">(tasks[idx].priority === </span><span class="s8">&quot;High&quot;</span><span class="s4">) {</span>
+    <span class="s4">fetch(</span><span class="s8">&quot;/send-high-priority-email/&quot;</span><span class="s4">, {</span>
+      <span class="s4">method: </span><span class="s8">&quot;POST&quot;</span><span class="s4">,</span>
+      <span class="s4">headers: {</span>
+        <span class="s8">&quot;Content-Type&quot;</span><span class="s4">: </span><span class="s8">&quot;application/json&quot;</span><span class="s4">,</span>
+        <span class="s8">&quot;X-CSRFToken&quot;</span><span class="s4">: getCookie(</span><span class="s8">&quot;csrftoken&quot;</span><span class="s4">)</span>
+      <span class="s4">},</span>
+      <span class="s4">body: JSON.stringify(tasks[idx])</span>
+    <span class="s4">})</span>
+    <span class="s4">.then(response =&gt; {</span>
+      <span class="s11">if </span><span class="s4">(response.ok) {</span>
+        <span class="s4">console.log(</span><span class="s8">&quot;📧 Email triggered (Single Kanban).&quot;</span><span class="s4">);</span>
+      <span class="s4">} </span><span class="s11">else </span><span class="s4">{</span>
+        <span class="s4">console.error(</span><span class="s8">&quot;❌ Email failed.&quot;</span><span class="s4">);</span>
+      <span class="s4">}</span>
+    <span class="s4">})</span>
+    <span class="s4">.catch(err =&gt; console.error(</span><span class="s8">&quot;⚠️ Email error:&quot;</span><span class="s4">, err));</span>
+  <span class="s4">}</span>
+
+
+
+      <span class="s4">openSingleKanban(taskId);</span>
+      <span class="s4">loadTasks(currentPage);</span>
+      <span class="s4">renderKanbanBoard();</span>
+      <span class="s4">updateChart();</span>
+    <span class="s4">}</span>
+  <span class="s4">};</span>
+<span class="s4">});</span>
+
+<span class="s11">function </span><span class="s4">generateTicketAndTaskKey() {</span>
+  <span class="s11">const </span><span class="s4">ticketId = </span><span class="s8">&quot;TKT-&quot; </span><span class="s4">+ Date.now();</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;ticketId&quot;</span><span class="s4">).value = ticketId;</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">let </span><span class="s4">project = selector.value === </span><span class="s8">&quot;new&quot;</span>
+    <span class="s4">? document.getElementById(</span><span class="s8">&quot;projectTitle&quot;</span><span class="s4">).value.trim()</span>
+    <span class="s4">: selector.value;</span>
+  <span class="s11">if </span><span class="s4">(!project) {</span>
+    <span class="s4">document.getElementById(</span><span class="s8">&quot;taskKey&quot;</span><span class="s4">).value = </span><span class="s8">&quot;&quot;</span><span class="s4">;</span>
+    <span class="s11">return</span><span class="s4">;</span>
+  <span class="s4">}</span>
+  <span class="s11">const </span><span class="s4">projectCode = project.replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;_&quot;</span><span class="s4">).toUpperCase();</span>
+  <span class="s11">const </span><span class="s4">countMap = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;taskKeyCounts&quot;</span><span class="s4">) || </span><span class="s8">&quot;{}&quot;</span><span class="s4">);</span>
+  <span class="s4">countMap[projectCode] = (countMap[projectCode] || </span><span class="s9">0</span><span class="s4">) + </span><span class="s9">1</span><span class="s4">;</span>
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;taskKeyCounts&quot;</span><span class="s4">, JSON.stringify(countMap));</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;taskKey&quot;</span><span class="s4">).value = </span><span class="s8">`</span><span class="s4">${projectCode}</span><span class="s8">-</span><span class="s4">${countMap[projectCode]}</span><span class="s8">`</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">handleProjectSelection() {</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">titleInput = document.getElementById(</span><span class="s8">&quot;projectTitle&quot;</span><span class="s4">);</span>
+  <span class="s4">titleInput.style.display = selector.value === </span><span class="s8">&quot;new&quot; </span><span class="s4">? </span><span class="s8">&quot;inline&quot; </span><span class="s4">: </span><span class="s8">&quot;none&quot;</span><span class="s4">;</span>
+  <span class="s4">setTimeout(generateTicketAndTaskKey, </span><span class="s9">100</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">populateProjectDropdown() {</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">projects = [...</span><span class="s11">new </span><span class="s4">Set(tasks.map(t =&gt; t.projectTitle))];</span>
+  <span class="s4">selector.innerHTML = </span><span class="s8">'&lt;option value=&quot;&quot; disabled selected&gt;Select Project&lt;/option&gt;' </span><span class="s4">+</span>
+    <span class="s4">projects.map(p =&gt; </span><span class="s8">`&lt;option value=&quot;</span><span class="s4">${p}</span><span class="s8">&quot;&gt;</span><span class="s4">${p}</span><span class="s8">&lt;/option&gt;`</span><span class="s4">).join(</span><span class="s8">''</span><span class="s4">) +</span>
+    <span class="s8">'&lt;option value=&quot;new&quot;&gt;➕ Add New Project&lt;/option&gt;'</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">populateEmployeeDropdown() {</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;employeeSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">employees = [...</span><span class="s11">new </span><span class="s4">Set(tasks.map(t =&gt; t.employee))];</span>
+  <span class="s4">selector.innerHTML = </span><span class="s8">'&lt;option value=&quot;&quot; disabled selected&gt;Select Employee&lt;/option&gt;' </span><span class="s4">+</span>
+    <span class="s4">employees.map(e =&gt; </span><span class="s8">`&lt;option value=&quot;</span><span class="s4">${e}</span><span class="s8">&quot;&gt;</span><span class="s4">${e}</span><span class="s8">&lt;/option&gt;`</span><span class="s4">).join(</span><span class="s8">''</span><span class="s4">) +</span>
+    <span class="s8">'&lt;option value=&quot;new&quot;&gt;➕ Add New Employee&lt;/option&gt;'</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">handleEmployeeSelection() {</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;employeeSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">input = document.getElementById(</span><span class="s8">&quot;employeeName&quot;</span><span class="s4">);</span>
+  <span class="s4">input.style.display = selector.value === </span><span class="s8">&quot;new&quot; </span><span class="s4">? </span><span class="s8">&quot;inline&quot; </span><span class="s4">: </span><span class="s8">&quot;none&quot;</span><span class="s4">;</span>
+<span class="s4">}</span>
+<span class="s11">function </span><span class="s4">editProject() {</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">oldTitle = selector.value;</span>
+  <span class="s11">if </span><span class="s4">(!oldTitle || oldTitle === </span><span class="s8">&quot;new&quot;</span><span class="s4">) </span><span class="s11">return </span><span class="s4">alert(</span><span class="s8">&quot;Select a project to edit.&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">newTitle = prompt(</span><span class="s8">&quot;Enter new title:&quot;</span><span class="s4">, oldTitle);</span>
+  <span class="s11">if </span><span class="s4">(!newTitle || newTitle.trim() === </span><span class="s8">&quot;&quot;</span><span class="s4">) </span><span class="s11">return</span><span class="s4">;</span>
+  <span class="s11">let </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s4">tasks = tasks.map(task =&gt; task.projectTitle === oldTitle ? { ...task, projectTitle: newTitle } : task);</span>
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">, JSON.stringify(tasks));</span>
+  <span class="s11">const </span><span class="s4">keyCounts = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;taskKeyCounts&quot;</span><span class="s4">) || </span><span class="s8">&quot;{}&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">oldCode = oldTitle.replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;_&quot;</span><span class="s4">).toUpperCase();</span>
+  <span class="s11">const </span><span class="s4">newCode = newTitle.replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;_&quot;</span><span class="s4">).toUpperCase();</span>
+  <span class="s11">if </span><span class="s4">(keyCounts[oldCode]) {</span>
+    <span class="s4">keyCounts[newCode] = keyCounts[oldCode];</span>
+    <span class="s11">delete </span><span class="s4">keyCounts[oldCode];</span>
+  <span class="s4">}</span>
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;taskKeyCounts&quot;</span><span class="s4">, JSON.stringify(keyCounts));</span>
+  <span class="s4">populateProjectDropdown();</span>
+  <span class="s4">loadTasks();</span>
+  <span class="s4">renderKanbanBoard();</span>
+  <span class="s4">updateChart();</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">deleteProject() {</span>
+  <span class="s11">const </span><span class="s4">selector = document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">title = selector.value;</span>
+  <span class="s11">if </span><span class="s4">(!title || title === </span><span class="s8">&quot;new&quot;</span><span class="s4">) </span><span class="s11">return </span><span class="s4">alert(</span><span class="s8">&quot;Select a project to delete.&quot;</span><span class="s4">);</span>
+  <span class="s11">if </span><span class="s4">(!confirm(</span><span class="s8">`Delete &quot;</span><span class="s4">${title}</span><span class="s8">&quot; and its tasks?`</span><span class="s4">)) </span><span class="s11">return</span><span class="s4">;</span>
+  <span class="s11">let </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s4">tasks = tasks.filter(t =&gt; t.projectTitle !== title);</span>
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">, JSON.stringify(tasks));</span>
+  <span class="s11">const </span><span class="s4">code = title.replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;_&quot;</span><span class="s4">).toUpperCase();</span>
+  <span class="s11">const </span><span class="s4">keyCounts = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;taskKeyCounts&quot;</span><span class="s4">) || </span><span class="s8">&quot;{}&quot;</span><span class="s4">);</span>
+  <span class="s11">delete </span><span class="s4">keyCounts[code];</span>
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;taskKeyCounts&quot;</span><span class="s4">, JSON.stringify(keyCounts));</span>
+  <span class="s4">populateProjectDropdown();</span>
+  <span class="s4">loadTasks();</span>
+  <span class="s4">renderKanbanBoard();</span>
+  <span class="s4">updateChart();</span>
+<span class="s4">}</span>
+
+<span class="s4">document.getElementById(</span><span class="s8">&quot;taskForm&quot;</span><span class="s4">).addEventListener(</span><span class="s8">&quot;submit&quot;</span><span class="s4">, </span><span class="s11">function </span><span class="s4">(e) {</span>
+  <span class="s4">e.preventDefault();</span>
+  <span class="s11">const </span><span class="s4">updateBtn = document.getElementById(</span><span class="s8">&quot;updateBtn&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">editId = updateBtn.dataset.editId;</span>
+  <span class="s11">const </span><span class="s4">projectTitle = document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">).value === </span><span class="s8">&quot;new&quot;</span>
+    <span class="s4">? document.getElementById(</span><span class="s8">&quot;projectTitle&quot;</span><span class="s4">).value.trim()</span>
+    <span class="s4">: document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">).value;</span>
+
+  <span class="s11">const </span><span class="s4">task = {</span>
+    <span class="s4">id: editId || Date.now(),</span>
+    <span class="s4">projectTitle,</span>
+    <span class="s4">ticketId: document.getElementById(</span><span class="s8">&quot;ticketId&quot;</span><span class="s4">).value,</span>
+    <span class="s4">taskKey: document.getElementById(</span><span class="s8">&quot;taskKey&quot;</span><span class="s4">).value,</span>
+    <span class="s4">taskName: document.getElementById(</span><span class="s8">&quot;taskName&quot;</span><span class="s4">).value,</span>
+    <span class="s4">priority: document.getElementById(</span><span class="s8">&quot;priority&quot;</span><span class="s4">).value,</span>
+    <span class="s4">missionHead: document.getElementById(</span><span class="s8">&quot;missionHead&quot;</span><span class="s4">).value,</span>
+    <span class="s4">employee: document.getElementById(</span><span class="s8">&quot;employeeSelector&quot;</span><span class="s4">).value === </span><span class="s8">&quot;new&quot;</span>
+      <span class="s4">? document.getElementById(</span><span class="s8">&quot;employeeName&quot;</span><span class="s4">).value.trim()</span>
+      <span class="s4">: document.getElementById(</span><span class="s8">&quot;employeeSelector&quot;</span><span class="s4">).value,</span>
+    <span class="s4">timeTaken: document.getElementById(</span><span class="s8">&quot;timeTaken&quot;</span><span class="s4">).value,</span>
+    <span class="s4">date: document.getElementById(</span><span class="s8">&quot;date&quot;</span><span class="s4">).value,</span>
+    <span class="s4">status: document.getElementById(</span><span class="s8">&quot;status&quot;</span><span class="s4">).value</span>
+  <span class="s4">};</span>
+
+  <span class="s11">let </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">if </span><span class="s4">(editId) {</span>
+    <span class="s4">tasks = tasks.map(t =&gt; t.id == editId ? task : t);</span>
+    <span class="s4">updateBtn.innerText = </span><span class="s8">&quot;Add Task&quot;</span><span class="s4">;</span>
+    <span class="s11">delete </span><span class="s4">updateBtn.dataset.editId;</span>
+  <span class="s4">} </span><span class="s11">else </span><span class="s4">{</span>
+    <span class="s4">tasks.push(task);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">, JSON.stringify(tasks));</span>
+<span class="s11">if </span><span class="s4">(task.priority === </span><span class="s8">&quot;High&quot;</span><span class="s4">) {</span>
+    <span class="s4">fetch(</span><span class="s8">&quot;/send-high-priority-email/&quot;</span><span class="s4">, {</span>
+      <span class="s4">method: </span><span class="s8">&quot;POST&quot;</span><span class="s4">,</span>
+      <span class="s4">headers: {</span>
+        <span class="s8">&quot;Content-Type&quot;</span><span class="s4">: </span><span class="s8">&quot;application/json&quot;</span><span class="s4">,</span>
+        <span class="s8">&quot;X-CSRFToken&quot;</span><span class="s4">: getCookie(</span><span class="s8">&quot;csrftoken&quot;</span><span class="s4">)</span>
+      <span class="s4">},</span>
+      <span class="s4">body: JSON.stringify(task)</span>
+    <span class="s4">})</span>
+    <span class="s4">.then(response =&gt; {</span>
+      <span class="s11">if </span><span class="s4">(response.ok) {</span>
+        <span class="s4">console.log(</span><span class="s8">&quot;📧 High-priority email triggered.&quot;</span><span class="s4">);</span>
+      <span class="s4">} </span><span class="s11">else </span><span class="s4">{</span>
+        <span class="s4">console.error(</span><span class="s8">&quot;❌ Failed to send high-priority email.&quot;</span><span class="s4">);</span>
+      <span class="s4">}</span>
+    <span class="s4">})</span>
+    <span class="s4">.catch(error =&gt; {</span>
+      <span class="s4">console.error(</span><span class="s8">&quot;⚠️ Email request error:&quot;</span><span class="s4">, error);</span>
+    <span class="s4">});</span>
+  <span class="s4">}</span>
+
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;taskForm&quot;</span><span class="s4">).reset();</span>
+  <span class="s4">populateProjectDropdown();</span>
+  <span class="s4">populateEmployeeDropdown();</span>
+
+  <span class="s4">generateTicketAndTaskKey();</span>
+  <span class="s4">loadTasks();</span>
+  <span class="s4">renderKanbanBoard();</span>
+  <span class="s4">updateChart();</span>
+<span class="s4">});</span>
+
+<span class="s11">function </span><span class="s4">loadTasks(page = </span><span class="s9">1</span><span class="s4">) {</span>
+  <span class="s11">const </span><span class="s4">taskList = document.getElementById(</span><span class="s8">&quot;taskList&quot;</span><span class="s4">);</span>
+  <span class="s4">taskList.innerHTML = </span><span class="s8">''</span><span class="s4">;</span>
+  <span class="s11">let </span><span class="s4">allTasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">filterText = document.getElementById(</span><span class="s8">&quot;searchTask&quot;</span><span class="s4">)?.value?.toLowerCase() || </span><span class="s8">&quot;&quot;</span><span class="s4">;</span>
+  <span class="s11">if </span><span class="s4">(filterText.trim()) {</span>
+    <span class="s4">allTasks = allTasks.filter(t =&gt; t.taskName.toLowerCase().includes(filterText));</span>
+  <span class="s4">}</span>
+
+  <span class="s11">const </span><span class="s4">grouped = {};</span>
+  <span class="s4">allTasks.forEach(task =&gt; {</span>
+    <span class="s11">if </span><span class="s4">(!grouped[task.projectTitle]) grouped[task.projectTitle] = [];</span>
+    <span class="s4">grouped[task.projectTitle].push(task);</span>
+  <span class="s4">});</span>
+
+  <span class="s11">let </span><span class="s4">flatRows = [];</span>
+  <span class="s11">for </span><span class="s4">(</span><span class="s11">const </span><span class="s4">project </span><span class="s11">in </span><span class="s4">grouped) {</span>
+    <span class="s4">flatRows.push({ isHeader: </span><span class="s11">true</span><span class="s4">, project });</span>
+    <span class="s4">grouped[project].forEach(task =&gt; flatRows.push({ isHeader: </span><span class="s11">false</span><span class="s4">, task }));</span>
+  <span class="s4">}</span>
+
+  <span class="s11">const </span><span class="s4">totalPages = Math.ceil(flatRows.length / pageSize);</span>
+  <span class="s4">currentPage = Math.max(</span><span class="s9">1</span><span class="s4">, Math.min(page, totalPages));</span>
+  <span class="s11">const </span><span class="s4">start = (currentPage - </span><span class="s9">1</span><span class="s4">) * pageSize;</span>
+  <span class="s11">const </span><span class="s4">paginated = flatRows.slice(start, start + pageSize);</span>
+
+  <span class="s11">if </span><span class="s4">(!flatRows.length) {</span>
+    <span class="s4">taskList.innerHTML = </span><span class="s8">'&lt;tr&gt;&lt;td colspan=&quot;10&quot; style=&quot;text-align:center; color:#888;&quot;&gt;No tasks found&lt;/td&gt;&lt;/tr&gt;'</span><span class="s4">;</span>
+    <span class="s4">renderPaginationControls(</span><span class="s9">1</span><span class="s4">);</span>
+    <span class="s11">return</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">paginated.forEach(rowObj =&gt; {</span>
+    <span class="s11">const </span><span class="s4">row = document.createElement(</span><span class="s8">&quot;tr&quot;</span><span class="s4">);</span>
+    <span class="s11">if </span><span class="s4">(rowObj.isHeader) {</span>
+      <span class="s4">row.innerHTML = </span><span class="s8">`&lt;td colspan=&quot;10&quot; style=&quot;background:#f0f8ff; font-weight:bold;&quot;&gt;</span><span class="s4">${rowObj.project}</span><span class="s8">&lt;/td&gt;`</span><span class="s4">;</span>
+    <span class="s4">} </span><span class="s11">else </span><span class="s4">{</span>
+      <span class="s11">const </span><span class="s4">t = rowObj.task;</span>
+      <span class="s11">const </span><span class="s4">statusKey = t.status.trim().toLowerCase().replace(</span><span class="s12">/\s+/g</span><span class="s4">, </span><span class="s8">&quot;-&quot;</span><span class="s4">);</span>
+      <span class="s11">const </span><span class="s4">statusColorMap = {</span>
+        <span class="s8">&quot;new&quot;</span><span class="s4">: </span><span class="s8">&quot;#007bff&quot;</span><span class="s4">,</span>
+        <span class="s8">&quot;in-progress&quot;</span><span class="s4">: </span><span class="s8">&quot;#ffc107&quot;</span><span class="s4">,</span>
+        <span class="s8">&quot;testing&quot;</span><span class="s4">: </span><span class="s8">&quot;#9c27b0&quot;</span><span class="s4">,</span>
+        <span class="s8">&quot;completed&quot;</span><span class="s4">: </span><span class="s8">&quot;#28a745&quot;</span>
+      <span class="s4">};</span>
+      <span class="s11">const </span><span class="s4">statusColor = statusColorMap[statusKey] || </span><span class="s8">&quot;#ccc&quot;</span><span class="s4">;</span>
+
+      <span class="s4">row.innerHTML = </span><span class="s8">`</span>
+        <span class="s8">&lt;td style=&quot;cursor:pointer; color:#00509E;&quot; onclick=&quot;openSingleKanban(</span><span class="s4">${t.id}</span><span class="s8">)&quot;&gt;</span><span class="s4">${t.taskName}</span><span class="s8">&lt;/td&gt; 
+        &lt;td&gt;</span><span class="s4">${t.taskKey}</span><span class="s8">&lt;/td&gt;&lt;td&gt;</span><span class="s4">${t.ticketId}</span><span class="s8">&lt;/td&gt; 
+        &lt;td&gt;</span><span class="s4">${t.priority}</span><span class="s8">&lt;/td&gt;&lt;td&gt;</span><span class="s4">${t.missionHead}</span><span class="s8">&lt;/td&gt;&lt;td&gt;</span><span class="s4">${t.employee}</span><span class="s8">&lt;/td&gt; 
+        &lt;td&gt;</span><span class="s4">${t.timeTaken}</span><span class="s8">&lt;/td&gt;&lt;td&gt;</span><span class="s4">${t.date}</span><span class="s8">&lt;/td&gt; 
+        &lt;td style=&quot;background:</span><span class="s4">${statusColor}</span><span class="s8">;&quot;&gt;</span><span class="s4">${t.status}</span><span class="s8">&lt;/td&gt; 
+        &lt;td&gt; 
+          &lt;button onclick='editTask(</span><span class="s4">${t.id}</span><span class="s8">)'&gt;Edit&lt;/button&gt; 
+          &lt;button onclick='deleteTask(</span><span class="s4">${t.id}</span><span class="s8">)'&gt;Delete&lt;/button&gt; 
+        &lt;/td&gt;`</span><span class="s4">;</span>
+    <span class="s4">}</span>
+    <span class="s4">taskList.appendChild(row);</span>
+  <span class="s4">});</span>
+
+  <span class="s4">renderPaginationControls(totalPages);</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">renderPaginationControls(totalPages) {</span>
+  <span class="s11">const </span><span class="s4">container = document.getElementById(</span><span class="s8">&quot;paginationControls&quot;</span><span class="s4">);</span>
+  <span class="s4">container.innerHTML = </span><span class="s8">''</span><span class="s4">;</span>
+  <span class="s11">for </span><span class="s4">(</span><span class="s11">let </span><span class="s4">i = </span><span class="s9">1</span><span class="s4">; i &lt;= totalPages; i++) {</span>
+    <span class="s11">const </span><span class="s4">btn = document.createElement(</span><span class="s8">&quot;button&quot;</span><span class="s4">);</span>
+    <span class="s4">btn.textContent = i;</span>
+    <span class="s4">btn.style = </span><span class="s8">`margin: 2px; padding: 5px 10px; border: 1px solid #ccc; background:</span><span class="s4">${i === currentPage ? </span><span class="s8">'#ccc' </span><span class="s4">: </span><span class="s8">'#fff'</span><span class="s4">}</span><span class="s8">;`</span><span class="s4">;</span>
+    <span class="s4">btn.onclick = () =&gt; loadTasks(i);</span>
+    <span class="s4">container.appendChild(btn);</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">editTask(id) {</span>
+  <span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">task = tasks.find(t =&gt; t.id == id);</span>
+  <span class="s11">if </span><span class="s4">(!task) </span><span class="s11">return</span><span class="s4">;</span>
+
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;projectSelector&quot;</span><span class="s4">).value = task.projectTitle;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;ticketId&quot;</span><span class="s4">).value = task.ticketId;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;taskKey&quot;</span><span class="s4">).value = task.taskKey;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;taskName&quot;</span><span class="s4">).value = task.taskName;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;priority&quot;</span><span class="s4">).value = task.priority;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;missionHead&quot;</span><span class="s4">).value = task.missionHead;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;employeeSelector&quot;</span><span class="s4">).value = task.employee;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;timeTaken&quot;</span><span class="s4">).value = task.timeTaken;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;date&quot;</span><span class="s4">).value = task.date;</span>
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;status&quot;</span><span class="s4">).value = task.status;</span>
+
+  <span class="s11">const </span><span class="s4">updateBtn = document.getElementById(</span><span class="s8">&quot;updateBtn&quot;</span><span class="s4">);</span>
+  <span class="s4">updateBtn.innerText = </span><span class="s8">&quot;Update Task&quot;</span><span class="s4">;</span>
+  <span class="s4">updateBtn.dataset.editId = id;</span>
+
+  <span class="s4">setTimeout(() =&gt; {</span>
+    <span class="s11">const </span><span class="s4">formElement = document.getElementById(</span><span class="s8">&quot;taskForm&quot;</span><span class="s4">);</span>
+    <span class="s11">if </span><span class="s4">(formElement) {</span>
+      <span class="s11">const </span><span class="s4">offset = formElement.getBoundingClientRect().top + window.scrollY;</span>
+      <span class="s4">window.scrollTo({ top: offset - </span><span class="s9">120</span><span class="s4">, behavior: </span><span class="s8">'smooth' </span><span class="s4">});</span>
+      <span class="s4">formElement.style.boxShadow = </span><span class="s8">&quot;0 0 20px rgba(0, 123, 255, 0.6)&quot;</span><span class="s4">;</span>
+      <span class="s4">setTimeout(() =&gt; {</span>
+        <span class="s4">formElement.style.boxShadow = </span><span class="s8">&quot;none&quot;</span><span class="s4">;</span>
+      <span class="s4">}, </span><span class="s9">1500</span><span class="s4">);</span>
+    <span class="s4">}</span>
+  <span class="s4">}, </span><span class="s9">100</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">deleteTask(id) {</span>
+  <span class="s11">let </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s4">tasks = tasks.filter(t =&gt; t.id != id);</span>
+  <span class="s4">localStorage.setItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">, JSON.stringify(tasks));</span>
+
+  <span class="s4">loadTasks(currentPage);</span>
+  <span class="s4">renderKanbanBoard();</span>
+  <span class="s4">updateChart();</span>
+<span class="s4">}</span>
+
+<span class="s11">function </span><span class="s4">updateChart() {</span>
+  <span class="s11">const </span><span class="s4">tasks = JSON.parse(localStorage.getItem(</span><span class="s8">&quot;tasks&quot;</span><span class="s4">) || </span><span class="s8">&quot;[]&quot;</span><span class="s4">);</span>
+  <span class="s11">const </span><span class="s4">statusCounts = { </span><span class="s8">&quot;New&quot;</span><span class="s4">: </span><span class="s9">0</span><span class="s4">, </span><span class="s8">&quot;In-Progress&quot;</span><span class="s4">: </span><span class="s9">0</span><span class="s4">, </span><span class="s8">&quot;Testing&quot;</span><span class="s4">: </span><span class="s9">0</span><span class="s4">, </span><span class="s8">&quot;Completed&quot;</span><span class="s4">: </span><span class="s9">0 </span><span class="s4">};</span>
+  <span class="s4">tasks.forEach(t =&gt; statusCounts[t.status]++);</span>
+  <span class="s11">if </span><span class="s4">(chartInstance) chartInstance.destroy();</span>
+  <span class="s4">chartInstance = </span><span class="s11">new </span><span class="s4">Chart(document.getElementById(</span><span class="s8">&quot;taskChart&quot;</span><span class="s4">).getContext(</span><span class="s8">&quot;2d&quot;</span><span class="s4">), {</span>
+    <span class="s4">type: </span><span class="s8">&quot;pie&quot;</span><span class="s4">,</span>
+    <span class="s4">data: {</span>
+      <span class="s4">labels: Object.keys(statusCounts),</span>
+      <span class="s4">datasets: [{</span>
+        <span class="s4">data: Object.values(statusCounts),</span>
+        <span class="s4">backgroundColor: [</span><span class="s8">&quot;#007bff&quot;</span><span class="s4">, </span><span class="s8">&quot;#ffc107&quot;</span><span class="s4">, </span><span class="s8">&quot;#9c27b0&quot;</span><span class="s4">, </span><span class="s8">&quot;#28a745&quot;</span><span class="s4">]</span>
+      <span class="s4">}]</span>
+    <span class="s4">}</span>
+  <span class="s4">});</span>
+
+  <span class="s4">document.getElementById(</span><span class="s8">&quot;statusCount&quot;</span><span class="s4">).innerHTML =</span>
+    <span class="s4">Object.entries(statusCounts).map(([s, c]) =&gt; </span><span class="s8">`&lt;tr&gt;&lt;td&gt;</span><span class="s4">${s}</span><span class="s8">&lt;/td&gt;&lt;td&gt;</span><span class="s4">${c}</span><span class="s8">&lt;/td&gt;&lt;/tr&gt;`</span><span class="s4">).join(</span><span class="s8">''</span><span class="s4">);</span>
+<span class="s4">}</span>
+
+<span class="s4">document.addEventListener(</span><span class="s8">&quot;DOMContentLoaded&quot;</span><span class="s4">, () =&gt; {</span>
+  <span class="s4">setTimeout(() =&gt; {</span>
+    <span class="s4">document.querySelector(</span><span class="s8">&quot;.welcome-screen&quot;</span><span class="s4">)?.remove();</span>
+  <span class="s4">}, </span><span class="s9">3000</span><span class="s4">);</span>
+  <span class="s4">populateProjectDropdown();</span>
+  <span class="s4">populateEmployeeDropdown();</span>
+  <span class="s4">generateTicketAndTaskKey();</span>
+  <span class="s4">loadTasks();</span>
+  <span class="s4">updateChart();</span>
+<span class="s4">});</span>
+
+<span class="s4">document.getElementById(</span><span class="s8">&quot;projectTitle&quot;</span><span class="s4">).addEventListener(</span><span class="s8">&quot;input&quot;</span><span class="s4">, generateTicketAndTaskKey);</span>
+<span class="s4">document.getElementById(</span><span class="s8">&quot;taskName&quot;</span><span class="s4">).addEventListener(</span><span class="s8">&quot;input&quot;</span><span class="s4">, generateTicketAndTaskKey);</span>
+
+<span class="s5">&lt;/script&gt;</span>
+
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span></pre>
+</body>
+</html>

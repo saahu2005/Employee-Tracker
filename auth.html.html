@@ -1,0 +1,213 @@
+<html>
+<head>
+<title>auth.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #bcbec4;}
+.s2 { color: #d5b778;}
+.s3 { color: #6aab73;}
+.s4 { color: #bcbec4;}
+.s5 { color: #d5b778;}
+.s6 { color: #bababa;}
+.s7 { color: #6aab73;}
+.s8 { color: #56a8f5;}
+.s9 { color: #2aacb8;}
+.s10 { color: #cf8e6d;}
+.s11 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+auth.html</font>
+</center></td></tr></table>
+<pre><span class="s0">{% </span><span class="s2">extends </span><span class="s3">'base.html' </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">title %}</span><span class="s4">Sign Up</span><span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">css %}</span>
+<span class="s5">&lt;style&gt;</span>
+  <span class="s5">* </span><span class="s4">{</span>
+    <span class="s6">box-sizing</span><span class="s4">: </span><span class="s7">border-box</span><span class="s4">;</span>
+    <span class="s6">font-family</span><span class="s4">: </span><span class="s7">'Segoe UI'</span><span class="s4">, </span><span class="s7">sans-serif</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s5">body </span><span class="s4">{</span>
+    <span class="s6">background-color</span><span class="s4">: </span><span class="s8">#f0f2f5</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">0</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">container </span><span class="s4">{</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+    <span class="s6">max-width</span><span class="s4">: </span><span class="s9">900</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">40</span><span class="s7">px auto</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">overflow</span><span class="s4">: </span><span class="s7">hidden</span><span class="s4">;</span>
+    <span class="s6">box-shadow</span><span class="s4">: </span><span class="s9">0 0 10</span><span class="s7">px </span><span class="s5">rgba</span><span class="s4">(</span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0</span><span class="s4">, </span><span class="s9">0.2</span><span class="s4">);</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">form-container</span><span class="s4">, .</span><span class="s5">panel-container </span><span class="s4">{</span>
+    <span class="s6">flex</span><span class="s4">: </span><span class="s9">1</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">40</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">transition</span><span class="s4">: </span><span class="s9">0.5</span><span class="s7">s ease-in-out</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">form-container </span><span class="s4">{</span>
+    <span class="s6">background-color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">form-container h2 </span><span class="s4">{</span>
+    <span class="s6">margin-bottom</span><span class="s4">: </span><span class="s9">30</span><span class="s7">px</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">form-container input</span><span class="s4">,</span>
+  <span class="s4">.</span><span class="s5">form-container select</span><span class="s4">,</span>
+  <span class="s4">.</span><span class="s5">form-container button </span><span class="s4">{</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">block</span><span class="s4">;</span>
+    <span class="s6">width</span><span class="s4">: </span><span class="s9">100</span><span class="s4">%;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">margin</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px </span><span class="s9">0</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">14</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">form-container input</span><span class="s4">,</span>
+  <span class="s4">.</span><span class="s5">form-container select </span><span class="s4">{</span>
+    <span class="s6">background</span><span class="s4">: </span><span class="s8">#f5f5f5</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">black</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">form-container button </span><span class="s4">{</span>
+    <span class="s6">background-color</span><span class="s4">: </span><span class="s8">#003d99</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+    <span class="s6">font-size</span><span class="s4">: </span><span class="s9">16</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">cursor</span><span class="s4">: </span><span class="s7">pointer</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">panel-container </span><span class="s4">{</span>
+    <span class="s6">background-color</span><span class="s4">: </span><span class="s8">#d0e3ff</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s8">#111</span><span class="s4">;</span>
+    <span class="s6">display</span><span class="s4">: </span><span class="s7">flex</span><span class="s4">;</span>
+    <span class="s6">flex-direction</span><span class="s4">: </span><span class="s7">column</span><span class="s4">;</span>
+    <span class="s6">justify-content</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+    <span class="s6">text-align</span><span class="s4">: </span><span class="s7">center</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s4">.</span><span class="s5">panel-container button </span><span class="s4">{</span>
+    <span class="s6">margin-top</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">padding</span><span class="s4">: </span><span class="s9">10</span><span class="s7">px </span><span class="s9">25</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">background-color</span><span class="s4">: </span><span class="s8">#0052cc</span><span class="s4">;</span>
+    <span class="s6">color</span><span class="s4">: </span><span class="s7">white</span><span class="s4">;</span>
+    <span class="s6">border-radius</span><span class="s4">: </span><span class="s9">8</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s6">cursor</span><span class="s4">: </span><span class="s7">pointer</span><span class="s4">;</span>
+    <span class="s6">border</span><span class="s4">: </span><span class="s7">none</span><span class="s4">;</span>
+  <span class="s4">}</span>
+
+  <span class="s10">@media </span><span class="s4">(</span><span class="s6">max-width</span><span class="s4">: </span><span class="s9">768</span><span class="s7">px</span><span class="s4">) {</span>
+    <span class="s4">.</span><span class="s5">container </span><span class="s4">{</span>
+      <span class="s6">flex-direction</span><span class="s4">: </span><span class="s7">column</span><span class="s4">;</span>
+    <span class="s4">}</span>
+
+    <span class="s4">.</span><span class="s5">form-container</span><span class="s4">, .</span><span class="s5">panel-container </span><span class="s4">{</span>
+      <span class="s6">padding</span><span class="s4">: </span><span class="s9">20</span><span class="s7">px</span><span class="s4">;</span>
+    <span class="s4">}</span>
+  <span class="s4">}</span>
+<span class="s5">&lt;/style&gt;</span>
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">content %}</span>
+<span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;container&quot; </span><span class="s6">id</span><span class="s7">=&quot;mainContainer&quot;</span><span class="s5">&gt;</span>
+  <span class="s11">&lt;!-- Sign Up Form --&gt;</span>
+  <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;form-container&quot; </span><span class="s6">id</span><span class="s7">=&quot;signupForm&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;h2&gt;</span><span class="s4">Create Account</span><span class="s5">&lt;/h2&gt;</span>
+    <span class="s5">&lt;input </span><span class="s6">type</span><span class="s7">=&quot;text&quot; </span><span class="s6">placeholder</span><span class="s7">=&quot;Employee ID&quot; </span><span class="s6">id</span><span class="s7">=&quot;employeeID&quot; </span><span class="s5">/&gt;</span>
+    <span class="s5">&lt;input </span><span class="s6">type</span><span class="s7">=&quot;text&quot; </span><span class="s6">placeholder</span><span class="s7">=&quot;Full Name&quot; </span><span class="s6">id</span><span class="s7">=&quot;fullName&quot; </span><span class="s5">/&gt;</span>
+    <span class="s5">&lt;input </span><span class="s6">type</span><span class="s7">=&quot;email&quot; </span><span class="s6">placeholder</span><span class="s7">=&quot;Email&quot; </span><span class="s6">id</span><span class="s7">=&quot;email&quot; </span><span class="s5">/&gt;</span>
+    <span class="s5">&lt;input </span><span class="s6">type</span><span class="s7">=&quot;password&quot; </span><span class="s6">placeholder</span><span class="s7">=&quot;Password&quot; </span><span class="s6">id</span><span class="s7">=&quot;password&quot; </span><span class="s5">/&gt;</span>
+
+    <span class="s5">&lt;/select&gt;</span>
+    <span class="s5">&lt;button </span><span class="s6">id</span><span class="s7">=&quot;signupBtn&quot;</span><span class="s5">&gt;</span><span class="s4">Sign Up</span><span class="s5">&lt;/button&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+
+  <span class="s11">&lt;!-- Right Panel --&gt;</span>
+  <span class="s5">&lt;div </span><span class="s6">class</span><span class="s7">=&quot;panel-container&quot;</span><span class="s5">&gt;</span>
+    <span class="s5">&lt;h2&gt;</span><span class="s4">Welcome Back!</span><span class="s5">&lt;/h2&gt;</span>
+    <span class="s5">&lt;p&gt;</span><span class="s4">To keep connected, please login with your details</span><span class="s5">&lt;/p&gt;</span>
+    <span class="s5">&lt;button </span><span class="s6">onclick</span><span class="s7">=&quot;</span><span class="s4">switchToLogin()</span><span class="s7">&quot;</span><span class="s5">&gt;</span><span class="s4">Login</span><span class="s5">&lt;/button&gt;</span>
+  <span class="s5">&lt;/div&gt;</span>
+<span class="s5">&lt;/div&gt;</span>
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+
+<span class="s0">{% </span><span class="s2">block </span><span class="s0">scripts %}</span>
+<span class="s5">&lt;script&gt;</span>
+<span class="s10">function </span><span class="s4">switchToLogin() {</span>
+  <span class="s4">document.getElementById(</span><span class="s7">'mainContainer'</span><span class="s4">).innerHTML = </span><span class="s7">`</span>
+    <span class="s7">&lt;div class=&quot;form-container&quot; id=&quot;loginForm&quot;&gt; 
+      &lt;h2 style=&quot;color:black;&quot;&gt;Login&lt;/h2&gt; 
+      &lt;input type=&quot;text&quot; id=&quot;loginEmail&quot; placeholder=&quot;Employee ID or Email&quot; /&gt; 
+      &lt;input type=&quot;password&quot; id=&quot;loginPassword&quot; placeholder=&quot;Password&quot; /&gt; 
+      &lt;button onclick=&quot;redirectToTask()&quot;&gt;Login&lt;/button&gt; 
+    &lt;/div&gt; 
+    &lt;div class=&quot;panel-container&quot;&gt; 
+      &lt;h2&gt;Hello!&lt;/h2&gt; 
+      &lt;p&gt;New here? Sign up and track your employees!&lt;/p&gt; 
+      &lt;button onclick=&quot;window.location.reload()&quot;&gt;Sign Up&lt;/button&gt; 
+    &lt;/div&gt; 
+  `</span><span class="s4">;</span>
+<span class="s4">}</span>
+
+<span class="s10">function </span><span class="s4">redirectToTask() {</span>
+  <span class="s10">const </span><span class="s4">loginEmail = document.getElementById(</span><span class="s7">&quot;loginEmail&quot;</span><span class="s4">).value;</span>
+  <span class="s10">const </span><span class="s4">loginPassword = document.getElementById(</span><span class="s7">&quot;loginPassword&quot;</span><span class="s4">).value;</span>
+  <span class="s10">const </span><span class="s4">users = JSON.parse(localStorage.getItem(</span><span class="s7">&quot;users&quot;</span><span class="s4">)) || [];</span>
+
+  <span class="s10">const </span><span class="s4">user = users.find(u =&gt;</span>
+    <span class="s4">(u.email === loginEmail || u.employeeID === loginEmail) &amp;&amp;</span>
+    <span class="s4">u.password === loginPassword</span>
+  <span class="s4">);</span>
+
+  <span class="s10">if </span><span class="s4">(user) {</span>
+    <span class="s4">alert(</span><span class="s7">&quot;Login successful!&quot;</span><span class="s4">);</span>
+    <span class="s4">window.location.href = </span><span class="s7">`/task/?id=</span><span class="s4">${user.employeeID}</span><span class="s7">`</span><span class="s4">;</span>
+  <span class="s4">} </span><span class="s10">else </span><span class="s4">{</span>
+    <span class="s4">alert(</span><span class="s7">&quot;Invalid credentials. Please try again.&quot;</span><span class="s4">);</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+
+<span class="s4">document.addEventListener(</span><span class="s7">&quot;DOMContentLoaded&quot;</span><span class="s4">, </span><span class="s10">function </span><span class="s4">() {</span>
+  <span class="s4">document.getElementById(</span><span class="s7">&quot;signupBtn&quot;</span><span class="s4">).addEventListener(</span><span class="s7">&quot;click&quot;</span><span class="s4">, </span><span class="s10">function </span><span class="s4">() {</span>
+    <span class="s10">const </span><span class="s4">employeeID = document.getElementById(</span><span class="s7">&quot;employeeID&quot;</span><span class="s4">).value;</span>
+    <span class="s10">const </span><span class="s4">fullName = document.getElementById(</span><span class="s7">&quot;fullName&quot;</span><span class="s4">).value;</span>
+    <span class="s10">const </span><span class="s4">email = document.getElementById(</span><span class="s7">&quot;email&quot;</span><span class="s4">).value;</span>
+    <span class="s10">const </span><span class="s4">password = document.getElementById(</span><span class="s7">&quot;password&quot;</span><span class="s4">).value;</span>
+
+
+    <span class="s10">if </span><span class="s4">(employeeID &amp;&amp; email &amp;&amp; password &amp;&amp; phone.length === </span><span class="s9">10</span><span class="s4">) {</span>
+      <span class="s10">const </span><span class="s4">userData = {</span>
+        <span class="s4">employeeID,</span>
+        <span class="s4">fullName,</span>
+        <span class="s4">email,</span>
+        <span class="s4">password,</span>
+
+      <span class="s4">};</span>
+
+      <span class="s10">let </span><span class="s4">users = JSON.parse(localStorage.getItem(</span><span class="s7">&quot;users&quot;</span><span class="s4">)) || [];</span>
+      <span class="s4">users.push(userData);</span>
+      <span class="s4">localStorage.setItem(</span><span class="s7">&quot;users&quot;</span><span class="s4">, JSON.stringify(users));</span>
+
+      <span class="s4">alert(</span><span class="s7">&quot;Sign-up successful! Redirecting to login...&quot;</span><span class="s4">);</span>
+      <span class="s4">switchToLogin();</span>
+    <span class="s4">} </span><span class="s10">else </span><span class="s4">{</span>
+      <span class="s4">alert(</span><span class="s7">&quot;Please fill all required fields. Make sure phone number is 10 digits.&quot;</span><span class="s4">);</span>
+    <span class="s4">}</span>
+  <span class="s4">});</span>
+<span class="s4">});</span>
+<span class="s5">&lt;/script&gt;</span>
+<span class="s0">{% </span><span class="s2">endblock </span><span class="s0">%}</span>
+</pre>
+</body>
+</html>
